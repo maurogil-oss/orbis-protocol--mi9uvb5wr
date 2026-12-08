@@ -92,6 +92,27 @@ routerAdd('GET', '/backend/v1/cdv/lotes/publico/{identificador}', (e) => {
     return e.json(404, { sucesso: false, erro: 'Lote não encontrado.' })
   }
 
+  // Mascaramento de dados sensíveis (LGPD). Visitantes anônimos recebem apenas versões mascaradas.
+  const somenteDigitos = (v) => String(v || '').replace(/\D/g, '')
+  const mascararFinal = (v, visiveis) => {
+    const s = String(v || '')
+    if (!s) return ''
+    const mostrar = Math.min(visiveis, s.length)
+    return '*'.repeat(s.length - mostrar) + s.slice(s.length - mostrar)
+  }
+  const mascararCnpj = (v) => {
+    const d = somenteDigitos(v)
+    if (!d) return ''
+    if (d.length !== 14) return '**.***.***/****-**'
+    return d.slice(0, 2) + '.***.***/****-' + d.slice(-2)
+  }
+
+  // Acesso completo só para usuário autenticado cujo CNPJ confere com o do CDV do lote
+  const authRec = e.auth || null
+  const cnpjUsuario = authRec ? somenteDigitos(authRec.getString('cnpj')) : ''
+  const acessoCompleto =
+    cnpjUsuario.length === 14 && cnpjUsuario === somenteDigitos(loteRec.getString('cdv_cnpj'))
+
   // Busca as peças vinculadas ao lote
   const pecasRecords = $app.findRecordsByFilter(
     'cdv_pecas',
@@ -116,12 +137,14 @@ routerAdd('GET', '/backend/v1/cdv/lotes/publico/{identificador}', (e) => {
     hash_sha256: p.getString('hash_sha256'),
     responsavel_crea: p.getString('responsavel_crea'),
     cdv_origem: p.getString('cdv_origem'),
-    cdv_cnpj: p.getString('cdv_cnpj'),
+    cdv_cnpj: acessoCompleto ? p.getString('cdv_cnpj') : mascararCnpj(p.getString('cdv_cnpj')),
     status: p.getString('status'),
     veiculo_marca_modelo: p.getString('veiculo_marca_modelo'),
-    veiculo_chassi_mascarado: p.getString('veiculo_chassi_mascarado'),
+    veiculo_chassi_mascarado: acessoCompleto
+      ? p.getString('veiculo_chassi_mascarado')
+      : mascararFinal(p.getString('veiculo_chassi_mascarado'), 4),
     veiculo_baixa_detran: p.getString('veiculo_baixa_detran'),
-    veiculo_seguradora: p.getString('veiculo_seguradora'),
+    veiculo_seguradora: acessoCompleto ? p.getString('veiculo_seguradora') : '',
     subsistema: p.getString('subsistema'),
     origem: p.getString('origem'),
     created: p.getString('created'),
@@ -133,13 +156,19 @@ routerAdd('GET', '/backend/v1/cdv/lotes/publico/{identificador}', (e) => {
     lote: {
       id: loteRec.id,
       cdv_nome: loteRec.getString('cdv_nome'),
-      cdv_cnpj: loteRec.getString('cdv_cnpj'),
+      cdv_cnpj: acessoCompleto
+        ? loteRec.getString('cdv_cnpj')
+        : mascararCnpj(loteRec.getString('cdv_cnpj')),
       cdv_codigo: loteRec.getString('cdv_codigo'),
       veiculo_marca_modelo: loteRec.getString('veiculo_marca_modelo'),
-      veiculo_chassi: loteRec.getString('veiculo_chassi'),
-      veiculo_placa: loteRec.getString('veiculo_placa'),
+      veiculo_chassi: acessoCompleto
+        ? loteRec.getString('veiculo_chassi')
+        : mascararFinal(loteRec.getString('veiculo_chassi'), 4),
+      veiculo_placa: acessoCompleto
+        ? loteRec.getString('veiculo_placa')
+        : mascararFinal(loteRec.getString('veiculo_placa'), 2),
       veiculo_baixa_detran: loteRec.getString('veiculo_baixa_detran'),
-      veiculo_seguradora: loteRec.getString('veiculo_seguradora'),
+      veiculo_seguradora: acessoCompleto ? loteRec.getString('veiculo_seguradora') : '',
       origem_envio: loteRec.getString('origem_envio'),
       status: loteRec.getString('status'),
       total_pecas: loteRec.getInt('total_pecas'),
