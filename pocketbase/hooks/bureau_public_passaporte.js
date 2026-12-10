@@ -1,8 +1,6 @@
 routerAdd('GET', '/backend/v1/bureau/passaporte/{token}', (e) => {
   try {
-    const token = e.requestInfo().pathParams.token
-      ? String(e.requestInfo().pathParams.token).trim()
-      : ''
+    const token = e.request.pathValue('token') ? String(e.request.pathValue('token')).trim() : ''
 
     if (!token) {
       return e.badRequestError('Token do passaporte é obrigatório.')
@@ -37,6 +35,16 @@ routerAdd('GET', '/backend/v1/bureau/passaporte/{token}', (e) => {
       respostaPublica.kg_co2e_por_kg_produzido = passaporte.getFloat('kg_co2e_por_kg_produzido')
       respostaPublica.peso_produzido_kg_ano = passaporte.getFloat('peso_produzido_kg_ano')
       respostaPublica.emissoes_totais_tco2e = passaporte.getFloat('emissoes_totais_tco2e')
+      // Proveniência do kg derivado (lote de origem + data de apuração): projetada
+      // APENAS junto do indicador revelado — nada vaza sem liberação.
+      const kgLote = passaporte.getString('kg_co2e_por_kg_lote')
+      const kgApuradoEm = passaporte.get('kg_co2e_por_kg_apurado_em')
+      if (kgLote && kgApuradoEm) {
+        respostaPublica.kg_co2e_por_kg_proveniencia = {
+          lote: kgLote,
+          apurado_em: new Date(kgApuradoEm).toISOString(),
+        }
+      }
     }
 
     if (config.mostrar_score_esg !== false) {

@@ -102,19 +102,47 @@ export function PassaporteCompartilhadoPage() {
   )
 }
 
+function formatarDataProveniencia(iso: string): string {
+  const data = new Date(iso)
+  if (Number.isNaN(data.getTime())) return iso
+  return data.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' })
+}
+
 function IndicadorView({ chave, conteudo }: { chave: string; conteudo: unknown }) {
   switch (chave) {
     case 'kg_co2e_por_kg': {
-      const d = conteudo as { valor: number; rotulo_status: string }
+      const d = conteudo as {
+        valor: number
+        rotulo_status: string
+        proveniencia?: { lote: string; apurado_em: string }
+      }
+      const proveniencia = d.proveniencia
+      const provenienciaValida =
+        proveniencia && typeof proveniencia.lote === 'string' && proveniencia.lote.trim() !== ''
+      const dataApuracao = provenienciaValida
+        ? formatarDataProveniencia(proveniencia!.apurado_em)
+        : ''
       return (
         <>
           <p className="text-sm font-medium">Pegada kg CO₂e por kg produzido</p>
           <p className="text-sm">
-            {d.valor.toFixed(2)} kg CO₂e/kg{' '}
-            <Badge variant={d.rotulo_status === 'validado' ? 'default' : 'secondary'}>
-              {d.rotulo_status}
-            </Badge>
+            {d.valor > 0 ? (
+              <>
+                {d.valor.toFixed(2)} kg CO₂e/kg{' '}
+                <Badge variant={d.rotulo_status === 'validado' ? 'default' : 'secondary'}>
+                  {d.rotulo_status}
+                </Badge>
+              </>
+            ) : (
+              <Badge variant="outline">valor não apurado</Badge>
+            )}
           </p>
+          {provenienciaValida && (
+            <p className="text-xs text-muted-foreground">
+              Proveniência: lote {proveniencia!.lote} · apurado em{' '}
+              <time dateTime={proveniencia!.apurado_em}>{dataApuracao}</time>
+            </p>
+          )}
         </>
       )
     }

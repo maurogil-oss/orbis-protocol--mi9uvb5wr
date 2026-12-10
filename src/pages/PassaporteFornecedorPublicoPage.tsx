@@ -24,6 +24,12 @@ import {
 import { useSeo } from '@/hooks/useSeo'
 import { QRCodeSVG } from '@/components/QRCodeSVG'
 
+function formatarDataProveniencia(iso: string): string {
+  const data = new Date(iso)
+  if (Number.isNaN(data.getTime())) return iso
+  return data.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' })
+}
+
 export default function PassaporteFornecedorPublicoPage() {
   useSeo({
     title: 'Passaporte do Fornecedor — Consulta Pública — Orbis Protocol',
@@ -236,13 +242,36 @@ export default function PassaporteFornecedorPublicoPage() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="p-4 rounded-xl bg-[#0A0E12] border border-[rgba(244,247,250,0.08)]">
                 <span className="text-[11px] text-[#93A3B5] block mb-1">Fator de Intensidade</span>
-                <div className="font-heading font-black text-3xl text-[#12B886]">
-                  {passaporte.kg_co2e_por_kg_produzido.toFixed(2)}{' '}
-                  <span className="text-xs font-normal text-[#93A3B5]">kg CO₂e/kg</span>
-                </div>
-                <span className="text-[10px] text-[#D9B36C] mt-1 block">
-                  Abaixo da média setorial nacional
-                </span>
+                {passaporte.kg_co2e_por_kg_produzido > 0 ? (
+                  <>
+                    <div className="font-heading font-black text-3xl text-[#12B886]">
+                      {passaporte.kg_co2e_por_kg_produzido.toFixed(2)}{' '}
+                      <span className="text-xs font-normal text-[#93A3B5]">kg CO₂e/kg</span>
+                    </div>
+                    <span className="text-[10px] text-[#D9B36C] mt-1 block">
+                      Abaixo da média setorial nacional
+                    </span>
+                    {passaporte.kg_co2e_por_kg_proveniencia &&
+                      passaporte.kg_co2e_por_kg_proveniencia.lote.trim() !== '' && (
+                        <span className="text-[10px] text-[#93A3B5] mt-2 block">
+                          Proveniência: lote {passaporte.kg_co2e_por_kg_proveniencia.lote} · apurado
+                          em{' '}
+                          <time
+                            dateTime={passaporte.kg_co2e_por_kg_proveniencia.apurado_em}
+                            suppressHydrationWarning
+                          >
+                            {formatarDataProveniencia(
+                              passaporte.kg_co2e_por_kg_proveniencia.apurado_em,
+                            )}
+                          </time>
+                        </span>
+                      )}
+                  </>
+                ) : (
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full border border-[rgba(244,247,250,0.15)] text-[10px] uppercase tracking-wider text-[#93A3B5] mt-1">
+                    valor não apurado
+                  </span>
+                )}
               </div>
 
               {passaporte.peso_produzido_kg_ano && (

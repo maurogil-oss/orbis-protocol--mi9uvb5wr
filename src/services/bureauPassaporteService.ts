@@ -96,6 +96,9 @@ export interface PassaportePublicoResponse {
   banner_confianca: string
   data_consulta_utc: string
   kg_co2e_por_kg_produzido?: number
+  // Proveniência do kg derivado — o hook público só a projeta junto do
+  // indicador revelado (revelação seletiva).
+  kg_co2e_por_kg_proveniencia?: { lote: string; apurado_em: string }
   peso_produzido_kg_ano?: number
   emissoes_totais_tco2e?: number
   score_esg?: number

@@ -64,11 +64,22 @@ routerAdd(
 
     // kg CO₂e/kg — pegada calculada pela plataforma a partir de lotes NF-e
     // (fonte_dados = 'lotes_plataforma'); estimativa manual quando não houver lote.
+    // Proveniência (lote de origem + data de apuração) só acompanha o valor quando
+    // o próprio indicador kg_co2e_por_kg foi revelado: nada vaza sem liberação.
     if (passaporte.get('kg_co2e_por_kg_produzido') !== null) {
-      push('kg_co2e_por_kg', {
+      const kgPayload = {
         valor: passaporte.getFloat('kg_co2e_por_kg_produzido'),
         rotulo_status: fonteDados === 'lotes_plataforma' ? 'validado' : 'ESTIMATIVA (dMRV)',
-      })
+      }
+      const kgLote = passaporte.getString('kg_co2e_por_kg_lote')
+      const kgApuradoEm = passaporte.get('kg_co2e_por_kg_apurado_em')
+      if (kgLote && kgApuradoEm) {
+        kgPayload.proveniencia = {
+          lote: kgLote,
+          apurado_em: new Date(kgApuradoEm).toISOString(),
+        }
+      }
+      push('kg_co2e_por_kg', kgPayload)
     }
 
     if (passaporte.get('score_esg') !== null) {

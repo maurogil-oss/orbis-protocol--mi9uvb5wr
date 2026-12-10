@@ -4,6 +4,9 @@ import pb from '../lib/pocketbase/client'
 export interface IndicadorKgCo2e {
   valor: number
   rotulo_status: 'validado' | 'ESTIMATIVA (dMRV)'
+  // Proveniência do valor derivado (lote de origem + data de apuração). O hook
+  // público só a projeta quando o próprio indicador kg_co2e_por_kg é liberado.
+  proveniencia?: { lote: string; apurado_em: string }
 }
 
 export interface IndicadorScoreEsg {
