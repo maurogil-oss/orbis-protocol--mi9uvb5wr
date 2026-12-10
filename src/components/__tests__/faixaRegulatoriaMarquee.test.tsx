@@ -54,7 +54,7 @@ describe('Faixa regulatória rolante (marquee) no Layout global', () => {
     ).toBeGreaterThanOrEqual(1)
     expect(
       screen.getAllByText(
-        /Lei 15\.042\/2024: Mercado Regulado de Carbono \(SBCE - limiares 10k e 25k tCO₂e\)/i,
+        /Lei 15\.042\/2024: Mercado Regulado de Carbono \(SBCE - limiares 10k e 25k tCO₂e; cronograma MRV: Portaria SEMC\/MF 3\.199\/2026\)/i,
       ).length,
     ).toBeGreaterThanOrEqual(1)
     expect(

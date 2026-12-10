@@ -80,7 +80,7 @@ export const TRILHAS_DATA: Record<string, Trilha> = {
     lei: 'Lei 15.042/2024',
     titulo: 'Mercado SBCE & Finanças Verdes',
     subtitulo:
-      'Preparação contábil para o SBCE (Lei 15.042/2024), mitigação tributária CBAM para exportação e atendimento às exigências ESG de credores.',
+      'Preparação contábil para o SBCE (Lei 15.042/2024; cronograma de MRV definido pela Portaria SEMC/MF nº 3.199/2026), mitigação tributária CBAM para exportação e atendimento às exigências ESG de credores.',
     descricao:
       'Guia definitivo para CFOs, gestores de compliance e auditores sobre o Sistema Brasileiro de Comércio de Emissões de GEE (Lei 15.042/2024), reporte voluntário IFRS S1/S2 (Resolução CVM 244/2026, regime pratique-ou-explique) e preparação para exigências socioambientais de instituições financeiras (Resolução BCB 4.945/2021).',
     publico:
@@ -94,7 +94,7 @@ export const TRILHAS_DATA: Record<string, Trilha> = {
     ],
     objetivos: [
       'Estruturar o inventário corporativo de Escopo 1, 2 e 3 conforme GHG Protocol Brasil',
-      'Avaliar a prontidão para a Lei 15.042/2024 (limiares de 10.000 e 25.000 tCO2e)',
+      'Avaliar a prontidão para a Lei 15.042/2024 (limiares de 10.000 e 25.000 tCO2e; cronograma de MRV definido pela Portaria SEMC/MF nº 3.199/2026)',
       'Construir documentação técnica para o mecanismo de fronteira europeu (CBAM)',
       'Preparar dossiê técnico para atender às exigências ESG de instituições financeiras (Res. BCB 4.945/2021)',
     ],
@@ -104,7 +104,7 @@ export const TRILHAS_DATA: Record<string, Trilha> = {
         titulo: 'Arquitetura do SBCE: Lei 15.042/2024 e o Novo Mercado de Carbono',
         duracao: '50 min',
         conteudo:
-          'Estrutura institucional do SBCE (Lei 15.042/2024), limiares de reporte (>10.000 tCO2e) e de compensação (>25.000 tCO2e), funcionamento preliminar das Cotas Brasileiras de Emissão (CBE).',
+          'Estrutura institucional do SBCE (Lei 15.042/2024), limiares de reporte (>10.000 tCO2e) e de compensação (>25.000 tCO2e), funcionamento preliminar das Cotas Brasileiras de Emissão (CBE). Cronograma oficial de MRV do SBCE: Portaria SEMC/MF nº 3.199/2026 (referência informativa, sem prazo fixado aqui).',
         requerLogin: false,
       },
       {

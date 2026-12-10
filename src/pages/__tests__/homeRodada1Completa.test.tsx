@@ -129,7 +129,7 @@ describe('Nova Home Orbis Protocol - Rodada 1 Completa', () => {
     // Uma linha de impacto para cada item
     expect(
       screen.getByText(
-        /Institui o Sistema Brasileiro de Comércio de Emissões com teto e reporte compulsório/i,
+        /Institui o Sistema Brasileiro de Comércio de Emissões com teto e reporte compulsório[^"]*Cronograma de MRV: Portaria SEMC\/MF nº 3\.199\/2026 \(referência informativa\)\./,
       ),
     ).toBeDefined()
     expect(

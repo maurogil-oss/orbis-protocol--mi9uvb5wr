@@ -232,11 +232,11 @@ export const ITENS_RADAR_REGULATORIO: ItemRadarRegulatorio[] = [
     id: 'sbce_lei_15042',
     dataMarco: '2024 - 2029',
     ano: '2026',
-    norma: 'Lei Federal nº 15.042/2024 (Marco Legal do SBCE)',
+    norma: 'Lei Federal nº 15.042/2024 (Marco Legal do SBCE) e Portaria SEMC/MF nº 3.199/2026',
     status: 'Vigente',
     titulo: 'SBCE: Sistema Brasileiro de Comércio de Emissões de GEE',
     descricaoCurta:
-      'Marco regulatório do mercado de carbono no Brasil. Estabelece governança climática e limiares de conformidade: reporte obrigatório para emissões > 10.000 tCO₂e/ano e compensação/metas obrigatórias para > 25.000 tCO₂e/ano, com fase operacional plena até ~2029.',
+      'Marco regulatório do mercado de carbono no Brasil. Estabelece governança climática e limiares de conformidade: reporte obrigatório para emissões > 10.000 tCO₂e/ano e compensação/metas obrigatórias para > 25.000 tCO₂e/ano, com fase operacional plena até ~2029. Cronograma oficial de MRV do SBCE: Portaria SEMC/MF nº 3.199/2026 (referência informativa, sem prazo fixado aqui).',
     quemAfeta: [
       'Indústrias de transformação e pesadas (siderurgia, cimento, químicas, papel e celulose)',
       'Grandes geradores de energia térmica e transportadoras',
@@ -244,7 +244,7 @@ export const ITENS_RADAR_REGULATORIO: ItemRadarRegulatorio[] = [
     ],
     acaoRecomendada:
       'Calcular o enquadramento de emissões da empresa no funil Orbis dMRV e estruturar inventário auditado com rastreabilidade fiscal para antecipar exigências probatórias.',
-    baseLegal: 'Lei Federal nº 15.042/2024',
+    baseLegal: 'Lei Federal nº 15.042/2024; cronograma de MRV: Portaria SEMC/MF nº 3.199/2026',
     tagSetorial: 'Carbono/SBCE',
   },
   {

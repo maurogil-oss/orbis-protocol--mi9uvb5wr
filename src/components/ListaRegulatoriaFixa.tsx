@@ -15,7 +15,7 @@ export const ITENS_REGULACAO_FIXA: RegulacaoItem[] = [
     titulo: 'Lei 15.042/2024',
     normaRef: 'Marco Legal do SBCE',
     linhaImpacto:
-      'Institui o Sistema Brasileiro de Comércio de Emissões com teto e reporte compulsório para operações acima de 10.000 tCO₂e/ano.',
+      'Institui o Sistema Brasileiro de Comércio de Emissões com teto e reporte compulsório para operações acima de 10.000 tCO₂e/ano. Cronograma de MRV: Portaria SEMC/MF nº 3.199/2026 (referência informativa).',
     icon: Scale,
   },
   {
