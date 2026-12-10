@@ -68,6 +68,10 @@ export interface CompartilhamentoPassaporte {
   comprador_email: string
   token: string
   indicadores_json: Partial<Record<ChaveIndicador, boolean>>
+  // Proveniência do indicador kg CO₂e/kg — derivada pelo hook servidor a partir
+  // dos itens apurados do lote (emissões ÷ massa); nunca digitada a mão.
+  kg_co2e_por_kg_lote: string
+  kg_co2e_por_kg_apurado_em: string
   ativo: boolean
   created: string
   updated: string
@@ -85,6 +89,9 @@ export interface PassaporteFornecedor {
   emissoes_totais_tco2e: number | null
   score_esg: number | null
   fonte_dados: 'lotes_plataforma' | 'manual_estimativa' | ''
+  // Proveniência do indicador kg CO₂e/kg — derivada pelo hook servidor.
+  kg_co2e_por_kg_lote: string
+  kg_co2e_por_kg_apurado_em: string
   matriz_gri_json: unknown
   certidoes_json: unknown
   curva_mac_json: IndicadorCurvaMac['iniciativas'] | null
@@ -202,11 +209,9 @@ export function sanitizarIndicadores(
 export async function consultarPassaporteCompartilhado(
   token: string,
 ): Promise<RespostaPassaporteCompartilhado> {
-  const resp = await fetch(`/backend/v1/passaporte-compartilhado/${encodeURIComponent(token)}`)
-  if (!resp.ok) {
-    throw new Error('Compartilhamento não encontrado ou inativo.')
-  }
-  return (await resp.json()) as RespostaPassaporteCompartilhado
+  return (await pb.send(`/backend/v1/passaporte-compartilhado/${encodeURIComponent(token)}`, {
+    method: 'GET',
+  })) as RespostaPassaporteCompartilhado
 }
 
 function gerarToken(): string {
