@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
-import { Badge } from '../components/ui/badge'
-import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card'
+import { Badge } from '@/components/ui/badge'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import {
   consultarPassaporteCompartilhado,
   type RespostaPassaporteCompartilhado,
-} from '../services/passaporteFornecedorService'
+} from '@/services/passaporteFornecedorService'
 
 export function PassaporteCompartilhadoView() {
   const { token } = useParams<{ token: string }>()

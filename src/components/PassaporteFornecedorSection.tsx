@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
 import { useToast } from '@/hooks/use-toast'
-import { Button } from '../ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card'
-import { Checkbox } from '../ui/checkbox'
-import { Input } from '../ui/input'
-import { Label } from '../ui/label'
-import { Badge } from '../ui/badge'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Badge } from '@/components/ui/badge'
 import {
   criarCompartilhamento,
   listarCompartilhamentos,
@@ -19,7 +19,7 @@ import {
   type ChaveIndicador,
   type CompartilhamentoPassaporte,
   type PassaporteFornecedor,
-} from '../../services/passaporteFornecedorService'
+} from '@/services/passaporteFornecedorService'
 
 const VAZIO: Record<ChaveIndicador, boolean> = {
   kg_co2e_por_kg: false,
