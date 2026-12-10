@@ -69,6 +69,8 @@ export interface PassaporteFornecedorRecord {
   token_consulta: string
   setor_atuacao?: string
   kg_co2e_por_kg_produzido?: number
+  kg_co2e_por_kg_lote?: string
+  kg_co2e_por_kg_apurado_em?: string
   peso_produzido_kg_ano?: number
   emissoes_totais_tco2e?: number
   score_esg?: number

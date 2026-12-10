@@ -24,6 +24,7 @@ import {
   Package,
   AlertCircle,
 } from 'lucide-react'
+import { Badge } from '@/components/ui/badge'
 import { useAuth } from '@/contexts/AuthContext'
 import { useToast } from '@/hooks/use-toast'
 import { PassaporteFornecedorSection } from '@/components/PassaporteFornecedorSection'
@@ -146,7 +147,6 @@ export function BureauACP() {
       empresa_cnpj: '',
       setor_atuacao: 'Indústria Metalmecânica & Cadeia Automotiva',
       token_consulta: randomToken,
-      kg_co2e_por_kg_produzido: 2.15,
       peso_produzido_kg_ano: 320000,
       emissoes_totais_tco2e: 688,
       score_esg: 85,
@@ -257,7 +257,7 @@ export function BureauACP() {
     setIsSalvando(true)
     try {
       // Computar hash de integridade
-      const canonical = `${passaporteEdicao.empresa_cnpj}|${passaporteEdicao.token_consulta}|${passaporteEdicao.score_esg}|${passaporteEdicao.kg_co2e_por_kg_produzido}`
+      const canonical = `${passaporteEdicao.empresa_cnpj}|${passaporteEdicao.token_consulta}|${passaporteEdicao.score_esg}`
       const hash = Array.from(
         new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(canonical))),
       )
@@ -288,6 +288,21 @@ export function BureauACP() {
       setIsSalvando(false)
     }
   }
+
+  // kg CO₂e/kg é DERIVADO no servidor (hook passaporte_fornecedor_derivacao.js) —
+  // no modal e na listagem ele é somente leitura, com proveniência do lote.
+  const kgEdicaoValor = passaporteEdicao?.kg_co2e_por_kg_produzido
+  const kgEdicaoLote = (passaporteEdicao?.kg_co2e_por_kg_lote || '').trim()
+  const kgEdicaoApuradoEm = (passaporteEdicao?.kg_co2e_por_kg_apurado_em || '').trim()
+  const kgModalDisponivel =
+    typeof kgEdicaoValor === 'number' && kgEdicaoValor > 0 && kgEdicaoLote !== ''
+  const formatarDataApuracaoKg = (iso: string): string => {
+    if (!iso) return ''
+    const data = new Date(iso)
+    if (Number.isNaN(data.getTime())) return iso
+    return data.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' })
+  }
+  const kgModalDataFormatada = kgModalDisponivel ? formatarDataApuracaoKg(kgEdicaoApuradoEm) : ''
 
   const passaportesFiltrados = passaportes.filter(
     (p) =>
@@ -901,7 +916,9 @@ export function BureauACP() {
                             Intensidade
                           </span>
                           <span className="font-heading font-black text-xl text-emerald-600 dark:text-[#059669]">
-                            {pass.kg_co2e_por_kg_produzido?.toFixed(2) || '1.84'}{' '}
+                            {pass.kg_co2e_por_kg_produzido && pass.kg_co2e_por_kg_produzido > 0
+                              ? `${pass.kg_co2e_por_kg_produzido.toFixed(2)}`
+                              : 'indisponível — importe um lote'}{' '}
                             <span className="text-xs font-normal text-slate-500 dark:text-[#94A3B8]">
                               kg CO₂e/kg
                             </span>
@@ -1069,21 +1086,30 @@ export function BureauACP() {
                 {/* Métricas Técnicas */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-xl bg-slate-50 dark:bg-[#0A1628] border border-slate-200 dark:border-slate-800">
                   <div>
+                    {/* Somente leitura: kg CO₂e/kg é DERIVADO no servidor (hook
+                        passaporte_fornecedor_derivacao.js) a partir dos itens apurados
+                        do lote — nunca digitado a mão aqui. */}
                     <label className="block text-[10px] text-slate-600 dark:text-[#94A3B8] mb-1">
-                      kg CO₂e/kg Produzido
+                      kg CO₂e/kg Produzido (derivado do lote — não editável)
                     </label>
-                    <input
-                      type="number"
-                      step="0.01"
-                      value={passaporteEdicao.kg_co2e_por_kg_produzido ?? 1.84}
-                      onChange={(e) =>
-                        setPassaporteEdicao({
-                          ...passaporteEdicao,
-                          kg_co2e_por_kg_produzido: parseFloat(e.target.value) || 0,
-                        })
-                      }
-                      className="w-full px-3 py-1.5 rounded bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 text-emerald-600 dark:text-[#059669] font-mono font-bold"
-                    />
+                    {kgModalDisponivel ? (
+                      <div className="px-3 py-1.5 rounded bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-1">
+                        <span className="block font-mono font-bold text-emerald-600 dark:text-[#059669]">
+                          {passaporteEdicao.kg_co2e_por_kg_produzido!.toFixed(2)}{' '}
+                          <span className="text-[10px] font-normal text-slate-500 dark:text-[#94A3B8]">
+                            kg CO₂e/kg
+                          </span>
+                        </span>
+                        <span className="block text-[10px] text-slate-500 dark:text-[#94A3B8]">
+                          Proveniência: lote {kgEdicaoLote} · apurado em{' '}
+                          <time dateTime={kgEdicaoApuradoEm}>{kgModalDataFormatada}</time>
+                        </span>
+                      </div>
+                    ) : (
+                      <div className="px-3 py-1.5 rounded bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800">
+                        <Badge variant="outline">indisponível — importe um lote</Badge>
+                      </div>
+                    )}
                   </div>
                   <div>
                     <label className="block text-[10px] text-slate-600 dark:text-[#94A3B8] mb-1">
