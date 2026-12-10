@@ -74,11 +74,11 @@ export function calcularEnquadramentoSBCE(
 ): string {
   switch (faixa) {
     case 'abaixo_10k':
-      return 'Abaixo do limiar de reporte no SBCE (< 10.000 tCO2e/ano)'
+      return 'Abaixo do limiar de reporte no SBCE (< 10.000 tCO2e/ano de emissões diretas da instalação)'
     case 'entre_10k_25k':
-      return 'Sujeito a reporte no SBCE (10.000 a 25.000 tCO2e/ano)'
+      return 'Sujeito a reporte no SBCE (10.000 a 25.000 tCO2e/ano de emissões diretas da instalação)'
     case 'acima_25k':
-      return 'Sujeito a reporte e obrigação de compensação no SBCE (> 25.000 tCO2e/ano)'
+      return 'Sujeito a reporte e obrigação de compensação no SBCE (> 25.000 tCO2e/ano de emissões diretas da instalação)'
     case 'nao_sei_calcular':
     default:
       return 'Avaliação preliminar pendente de inventário técnico'
@@ -1563,7 +1563,9 @@ export default function Diagnostico() {
                     </div>
                     <p className="text-xs text-[#93A3B5]">
                       Avaliação preliminar para enquadramento aos limiares da Lei 15.042/2024 (SBCE)
-                      e comércio exterior.
+                      e comércio exterior. Cronograma oficial de MRV do SBCE: Portaria SEMC/MF nº
+                      3.199/2026 — referência informativa; os prazos de obrigação decorrem do
+                      cronograma oficial, sem data fixada nesta avaliação.
                     </p>
                   </div>
 
@@ -1734,7 +1736,7 @@ export default function Diagnostico() {
                       htmlFor="diagnostico-faixa-emissoes-select"
                       className="block text-xs font-semibold uppercase tracking-wider text-[#93A3B5] mb-1.5"
                     >
-                      Estimativa Aproximada de Emissões Anuais (Escopo 1 e 2)
+                      Emissões Diretas da Instalação (Escopo 1) — Estimativa Anual
                     </label>
                     <select
                       id="diagnostico-faixa-emissoes-select"
@@ -1759,8 +1761,10 @@ export default function Diagnostico() {
                       </option>
                     </select>
                     <p className="text-[11px] text-[#93A3B5]/80 mt-1">
-                      Determina se sua organização estará sujeita ao plano de monitoramento
-                      compulsório ou teto da Lei 15.042/2024.
+                      O limiar de 10.000 tCO₂e/ano da Lei 15.042/2024 (Art. 30) incide sobre as
+                      emissões DIRETAS de cada instalação, não sobre a empresa como um todo. O
+                      cronograma oficial de MRV do SBCE foi fixado pela Portaria SEMC/MF nº
+                      3.199/2026 (referência informativa — sem promessa de prazo nesta etapa).
                     </p>
 
                     {/* Feedback preliminar SBCE */}
@@ -1865,7 +1869,9 @@ export default function Diagnostico() {
                       </span>
                     </div>
                     <div className="flex justify-between py-1 border-b border-[rgba(244,247,250,0.05)]">
-                      <span className="text-[#93A3B5]">Enquadramento SBCE:</span>
+                      <span className="text-[#93A3B5]">
+                        Enquadramento SBCE (emissões diretas da instalação):
+                      </span>
                       <span className="font-semibold text-[#D9B36C]">
                         {calcularEnquadramentoSBCE(formData.faixa_emissoes)}
                       </span>
@@ -2051,12 +2057,19 @@ export default function Diagnostico() {
                       <span className="font-semibold text-[#12B886]">{protocoloGerado.cnpj}</span>
                     </div>
                     {protocoloGerado.enquadramento_sbce && (
-                      <div className="flex justify-between items-center text-xs border-b border-[rgba(244,247,250,0.08)] pb-2">
-                        <span className="text-[#93A3B5]">Enquadramento SBCE:</span>
-                        <span className="font-semibold text-[#D9B36C] text-right">
-                          {protocoloGerado.enquadramento_sbce}
-                        </span>
-                      </div>
+                      <>
+                        <div className="flex justify-between items-center text-xs border-b border-[rgba(244,247,250,0.08)] pb-2">
+                          <span className="text-[#93A3B5]">Enquadramento SBCE:</span>
+                          <span className="font-semibold text-[#D9B36C] text-right">
+                            {protocoloGerado.enquadramento_sbce}
+                          </span>
+                        </div>
+                        <p className="text-[10px] text-[#93A3B5]/80 pt-1.5">
+                          Limiar do SBCE (Art. 30 da Lei 15.042/2024) incidente sobre emissões
+                          diretas da instalação. Cronograma oficial de MRV: Portaria SEMC/MF nº
+                          3.199/2026 (referência informativa — sem prazo de obrigação nesta etapa).
+                        </p>
+                      </>
                     )}
                     {protocoloGerado.comparativo && (
                       <div className="flex justify-between items-center text-xs border-b border-[rgba(244,247,250,0.08)] pb-2">

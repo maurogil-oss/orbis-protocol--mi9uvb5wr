@@ -80,8 +80,10 @@ export function ComparativoTributarioView({
           TRIBUTOS ATUAIS × DEPOIS DA REFORMA
         </h2>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-[#94A3B8] mt-1">
-          Cruzamento dos dados coletados (regime declarado, limiares SBCE e fronteira CBAM) com o
-          modelo de transição IBS/CBS (EC 132/2023 + Lei Complementar).
+          Cruzamento dos dados coletados (regime declarado, limiares do SBCE — incidentes sobre
+          emissões diretas da instalação, conforme o cronograma de MRV da Portaria SEMC/MF nº
+          3.199/2026 — e fronteira CBAM) com o modelo de transição IBS/CBS (EC 132/2023 + Lei
+          Complementar).
         </p>
       </div>
 
@@ -135,7 +137,7 @@ export function ComparativoTributarioView({
         <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#0A1628] border border-slate-200 dark:border-slate-800 shadow-sm">
           <span className="text-slate-600 dark:text-[#94A3B8] block text-[11px] flex items-center gap-1.5 mb-1">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-[#059669]" />
-            Enquadramento SBCE:
+            Enquadramento SBCE (emissões diretas da instalação):
           </span>
           <span
             className="font-semibold text-amber-700 dark:text-[#D9B36C] truncate block"

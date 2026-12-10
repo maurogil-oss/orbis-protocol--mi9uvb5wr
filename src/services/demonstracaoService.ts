@@ -89,7 +89,8 @@ export const EMPRESAS_MODELO_DEMONSTRACAO: EmpresaModeloDemonstrativa[] = [
     inventario_ghg: 'nao',
     iso_14001: 'nao',
     faixa_emissoes: 'abaixo_10k',
-    enquadramento_sbce: 'Abaixo do limiar de reporte no SBCE (< 10.000 tCO₂e/ano)',
+    enquadramento_sbce:
+      'Abaixo do limiar de reporte no SBCE (< 10.000 tCO₂e/ano de emissões diretas da instalação)',
     exporta_ue_cbam: 'nao',
     cbam_bens: '',
     demonstracao: true,
@@ -126,7 +127,8 @@ export const EMPRESAS_MODELO_DEMONSTRACAO: EmpresaModeloDemonstrativa[] = [
     inventario_ghg: 'em_andamento',
     iso_14001: 'sim',
     faixa_emissoes: 'entre_10k_25k',
-    enquadramento_sbce: 'Sujeito a reporte no SBCE (10.000 a 25.000 tCO₂e/ano)',
+    enquadramento_sbce:
+      'Sujeito a reporte no SBCE (10.000 a 25.000 tCO₂e/ano de emissões diretas da instalação)',
     exporta_ue_cbam: 'sim',
     cbam_bens: 'aço e fixadores industriais',
     demonstracao: true,
@@ -164,7 +166,8 @@ export const EMPRESAS_MODELO_DEMONSTRACAO: EmpresaModeloDemonstrativa[] = [
     inventario_ghg: 'sim',
     iso_14001: 'sim',
     faixa_emissoes: 'acima_25k',
-    enquadramento_sbce: 'Sujeito a reporte e obrigação de compensação no SBCE (> 25.000 tCO₂e/ano)',
+    enquadramento_sbce:
+      'Sujeito a reporte e obrigação de compensação no SBCE (> 25.000 tCO₂e/ano de emissões diretas da instalação)',
     exporta_ue_cbam: 'nao',
     cbam_bens: '',
     demonstracao: true,

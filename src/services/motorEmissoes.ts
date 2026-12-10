@@ -6,9 +6,10 @@
  * - Fatores Oficiais do MCTI / SIN
  * - Métricas GWP do Sexto Relatório do IPCC (AR6)
  * - Critérios de enquadramento da Lei Federal 15.042/2024 (SBCE):
- *     * < 10.000 tCO2e/ano: Isento de reporte compulsório
- *     * >= 10.000 tCO2e e < 25.000 tCO2e/ano: Plano de Monitoramento e Reporte Obrigatório
- *     * >= 25.000 tCO2e/ano: Dever de Reporte e Metas Obrigatórias de Compensação / Alocação
+ *     * < 10.000 tCO2e/ano (emissões diretas da instalação): Isento de reporte compulsório
+ *     * >= 10.000 tCO2e e < 25.000 tCO2e/ano (emissões diretas da instalação): Plano de Monitoramento e Reporte Obrigatório
+ *     * >= 25.000 tCO2e/ano (emissões diretas da instalação): Dever de Reporte e Metas Obrigatórias de Compensação / Alocação
+ *     * Cronograma oficial de MRV: Portaria SEMC/MF nº 3.199/2026
  * - Insetting ISO 14067 para Cadeia Automotiva / CDV (Centrais de Desmontagem Veicular)
  * - Duplo reporte de Escopo 2: Localização (fator SIN) vs Mercado (com I-REC)
  * - Tiers de incerteza (±% ponderado) e segregação estrita de emissões fósseis e biogênicas.
@@ -659,20 +660,22 @@ export function calcularInventarioEmissoes(
   // Enquadramento SBCE (Lei 15.042/2024)
   let statusSBCE: 'isento_monitoramento' | 'dever_reporte_10k' | 'dever_compensacao_25k' =
     'isento_monitoramento'
-  let tituloSBCE = 'Isento de Reporte Compulsório (< 10.000 tCO₂e/ano)'
+  let tituloSBCE =
+    'Isento de Reporte Compulsório (< 10.000 tCO₂e/ano de emissões diretas da instalação)'
   let explicacaoSBCE =
-    'Suas emissões operacionais estão abaixo do piso regulatório de 10.000 tCO₂e/ano da Lei 15.042/2024. A organização não possui deveres sancionatórios, podendo utilizar seu inventário de forma voluntária na preparação para exigências ESG de credores (Res. BCB 4.945/2021), a critério de cada instituição, e atração de clientes.'
+    'Suas emissões diretas (Escopo 1) por instalação estão abaixo do piso regulatório de 10.000 tCO₂e/ano da Lei 15.042/2024 (Art. 30) — limiar que incide sobre a instalação, não sobre a empresa como um todo. A organização não possui deveres sancionatórios, podendo utilizar seu inventário de forma voluntária na preparação para exigências ESG de credores (Res. BCB 4.945/2021), a critério de cada instituição, e atração de clientes. O cronograma oficial de MRV do SBCE segue a Portaria SEMC/MF nº 3.199/2026 (referência informativa, sem prazo fixado aqui).'
 
   if (emissoesTotaisFosseis >= 25000) {
     statusSBCE = 'dever_compensacao_25k'
     tituloSBCE = 'Dever de Reporte & Compensação Compulsória (≥ 25.000 tCO₂e/ano)'
     explicacaoSBCE =
-      'A organização ultrapassa o limiar máximo do SBCE. Exige-se apresentação do Plano de Monitoramento dMRV, auditoria anual por terceira parte independente e obrigação de entrega de Ativos de Redução de Emissões para cobrir a cota anual.'
+      'A instalação ultrapassa o limiar máximo do SBCE em emissões diretas (Art. 30 da Lei 15.042/2024). Exige-se apresentação do Plano de Monitoramento dMRV, auditoria anual por terceira parte independente e obrigação de entrega de Ativos de Redução de Emissões para cobrir a cota anual. Cronograma oficial de MRV: Portaria SEMC/MF nº 3.199/2026.'
   } else if (emissoesTotaisFosseis >= 10000) {
     statusSBCE = 'dever_reporte_10k'
-    tituloSBCE = 'Dever de Reporte e Monitoramento Anual (10.000 a 25.000 tCO₂e/ano)'
+    tituloSBCE =
+      'Dever de Reporte e Monitoramento Anual (10.000 a 25.000 tCO₂e/ano de emissões diretas da instalação)'
     explicacaoSBCE =
-      'A organização está inserida no Sistema de Registro Central do SBCE. Deve elaborar e submeter o Relatório de Emissões anualmente sob metodologia dMRV, sem dever imediato de aquisição de cotas compulsórias.'
+      'A instalação está inserida no Sistema de Registro Central do SBCE pelo volume de emissões diretas (Art. 30 da Lei 15.042/2024). Deve elaborar e submeter o Relatório de Emissões anualmente sob metodologia dMRV, conforme o cronograma oficial de MRV da Portaria SEMC/MF nº 3.199/2026, sem dever imediato de aquisição de cotas compulsórias.'
   }
 
   const limiar10kPct = Number(Math.min(100, (emissoesTotaisFosseis / 10000) * 100).toFixed(1))

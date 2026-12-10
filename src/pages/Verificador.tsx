@@ -836,8 +836,9 @@ export default function Verificador() {
                   </h3>
                   <p className="text-xs sm:text-sm text-[#93A3B5] leading-relaxed">
                     Solicite o diagnóstico gratuito da sua empresa e descubra seu enquadramento
-                    preliminar no SBCE (Lei 15.042/2024) e o impacto tributário do IVA dual com
-                    laudo preliminar — não substitui laudo pericial.
+                    preliminar no SBCE (Lei 15.042/2024, com cronograma oficial de MRV na Portaria
+                    SEMC/MF nº 3.199/2026 — referência informativa) e o impacto tributário do IVA
+                    dual com laudo preliminar — não substitui laudo pericial.
                   </p>
                 </div>
                 <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">

@@ -788,7 +788,7 @@ export function gerarHtmlRelatorioDossie(dados: DadosRelatorioDossie, hashSha256
     <!-- SEÇÃO 1: DIAGNÓSTICO REGULATÓRIO SBCE & CBAM -->
     <div class="section-title">1. Diagnóstico Regulatório & Perfil Climático</div>
     <div class="section-subtitle">
-      Triagem preliminar de obrigações sancionatórias e regulatórias sob as diretrizes da Lei Federal nº 15.042/2024 (Sistema Brasileiro de Comércio de Emissões - SBCE) e Mecanismo de Ajuste Fronteiriço Europeu (CBAM).
+      Triagem preliminar de obrigações sancionatórias e regulatórias sob as diretrizes da Lei Federal nº 15.042/2024 (Sistema Brasileiro de Comércio de Emissões - SBCE) e Mecanismo de Ajuste Fronteiriço Europeu (CBAM). O limiar de 10.000 tCO₂e/ano do SBCE (Art. 30) incide sobre emissões diretas da instalação, não sobre a empresa como um todo. Cronograma oficial de MRV do SBCE: Portaria SEMC/MF nº 3.199/2026 (referência informativa).
     </div>
 
     <div class="grid-3">
@@ -2239,8 +2239,8 @@ export function gerarHtmlDemonstracaoOrientada(
       </div>
       <div class="card card-gold">
         <div class="card-label">Enquadramento SBCE</div>
-        <div class="card-value card-value-gold" style="font-size: 11pt;">Isento (&lt; 10k tCO₂e)</div>
-        <div class="card-desc">Sem obrigação compulsória sob a Lei 15.042/2024</div>
+        <div class="card-value card-value-gold" style="font-size: 11pt;">Isento (&lt; 10k tCO₂e de emissões diretas da instalação)</div>
+        <div class="card-desc">Sem obrigação compulsória sob a Lei 15.042/2024 — cronograma de MRV: Portaria SEMC/MF nº 3.199/2026</div>
       </div>
       <div class="card">
         <div class="card-label">Incentivo Reforma Tributária</div>

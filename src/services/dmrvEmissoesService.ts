@@ -1187,24 +1187,25 @@ export function classificarSbce(emissaoAnualTco2e: number): {
   if (emissaoAnualTco2e >= 25000) {
     return {
       categoria: 'compensacao_25k',
-      rotulo: 'Compensação Obrigatória (>= 25.000 tCO₂e)',
+      rotulo: 'Compensação Obrigatória (>= 25.000 tCO₂e de emissões diretas da instalação)',
       descricao:
-        'A empresa atinge o teto regulatório do SBCE (Lei 15.042/2024 art. 4º) e deve apresentar plano de mitigação e adquirir cotas de emissão.',
+        'A instalação atinge o teto regulatório do SBCE (Lei 15.042/2024) em emissões diretas e deve apresentar plano de mitigação e adquirir cotas de emissão, conforme o cronograma oficial de MRV (Portaria SEMC/MF nº 3.199/2026).',
     }
   }
   if (emissaoAnualTco2e >= 10000) {
     return {
       categoria: 'dever_reporte_10k',
-      rotulo: 'Dever de Reporte (>= 10.000 tCO₂e)',
+      rotulo: 'Dever de Reporte (>= 10.000 tCO₂e de emissões diretas da instalação)',
       descricao:
-        'A empresa está na faixa de monitoramento regulatório do SBCE e deve submeter inventário verificado por OVV credenciado anualmente.',
+        'A instalação está na faixa de monitoramento regulatório do SBCE (emissões diretas) e deve submeter inventário verificado por OVV credenciado anualmente, conforme o cronograma oficial de MRV (Portaria SEMC/MF nº 3.199/2026).',
     }
   }
   return {
     categoria: 'isento_monitoramento',
-    rotulo: 'Isento de Monitoramento Obrigatório (< 10.000 tCO₂e)',
+    rotulo:
+      'Isento de Monitoramento Obrigatório (< 10.000 tCO₂e de emissões diretas da instalação)',
     descricao:
-      'Emissões abaixo do piso do SBCE. Elegível para atuar como gerador voluntário de lastros e créditos de descarbonização (insetting/offsetting).',
+      'Emissões diretas da instalação abaixo do piso do SBCE. Elegível para atuar como gerador voluntário de lastros e créditos de descarbonização (insetting/offsetting).',
   }
 }
 
