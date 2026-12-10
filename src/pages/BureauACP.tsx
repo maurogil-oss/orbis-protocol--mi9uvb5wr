@@ -26,6 +26,7 @@ import {
 } from 'lucide-react'
 import { useAuth } from '@/contexts/AuthContext'
 import { useToast } from '@/hooks/use-toast'
+import { PassaporteFornecedorSection } from '@/components/PassaporteFornecedorSection'
 import {
   listarPassaportesBureau,
   salvarPassaporteBureau,
@@ -59,7 +60,12 @@ export function BureauACP() {
     texto: '',
     logoUrl: '',
   })
-  const [abaAtiva, setAbaAtiva] = useState<'passaportes' | 'programa_carbono'>('passaportes')
+  // Papéis cliente e cliente_acp veem a aba "Meu Passaporte" (revelação seletiva);
+  // a aba inicial deles é o próprio Passaporte.
+  const eCliente = user?.role === 'cliente' || user?.role === 'cliente_acp'
+  const [abaAtiva, setAbaAtiva] = useState<'passaportes' | 'programa_carbono' | 'meu_passaporte'>(
+    eCliente ? 'meu_passaporte' : 'passaportes',
+  )
   const [isLoading, setIsLoading] = useState(true)
   const [busca, setBusca] = useState('')
   const [copiadoId, setCopiadoId] = useState<string | null>(null)
@@ -370,6 +376,20 @@ export function BureauACP() {
               MOVER GS 448
             </span>
           </button>
+
+          {eCliente && (
+            <button
+              onClick={() => setAbaAtiva('meu_passaporte')}
+              className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 ${
+                abaAtiva === 'meu_passaporte'
+                  ? 'bg-emerald-600 text-white dark:bg-[#2563EB] shadow-sm'
+                  : 'bg-white dark:bg-[#0E1A2E] text-slate-600 dark:text-[#94A3B8] hover:text-slate-900 dark:hover:text-[#F8FAFC] border border-slate-200 dark:border-slate-800'
+              }`}
+            >
+              <FileCheck2 className="w-4 h-4" />
+              <span>Meu Passaporte</span>
+            </button>
+          )}
 
           <Link
             to="/dossie-mover"
@@ -804,6 +824,13 @@ export function BureauACP() {
                 </div>
               ))}
             </div>
+          </div>
+        )}
+
+        {/* ABA 3 (CLIENTE / CLIENTE_ACP): MEU PASSAPORTE — revelação seletiva pelo próprio fornecedor */}
+        {abaAtiva === 'meu_passaporte' && (
+          <div className="space-y-4">
+            <PassaporteFornecedorSection />
           </div>
         )}
 
