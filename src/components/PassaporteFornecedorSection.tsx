@@ -168,6 +168,21 @@ export function PassaporteFornecedorSection() {
 
   const semDados = (v: unknown) => v === null || v === undefined || v === ''
 
+  // kg CO₂e/kg é DERIVADO no servidor (hook passaporte_fornecedor_derivacao.js)
+  // a partir dos itens apurados do lote — o fornecedor nunca digita esse valor.
+  const formatarDataApuracao = (iso: string): string => {
+    if (!iso) return ''
+    const data = new Date(iso)
+    if (Number.isNaN(data.getTime())) return iso
+    return data.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' })
+  }
+
+  const kgValor = passaporte.kg_co2e_por_kg_produzido
+  const kgLote = (passaporte.kg_co2e_por_kg_lote || '').trim()
+  const kgApuradoEm = (passaporte.kg_co2e_por_kg_apurado_em || '').trim()
+  const kgDisponivel = typeof kgValor === 'number' && kgValor > 0 && kgLote !== ''
+  const kgDataFormatada = kgDisponivel ? formatarDataApuracao(kgApuradoEm) : ''
+
   return (
     <Card aria-labelledby="passaporte-fornecedor-titulo">
       <CardHeader>
@@ -185,12 +200,11 @@ export function PassaporteFornecedorSection() {
           </h3>
           <ul className="space-y-2 text-sm">
             <li className="flex flex-wrap items-center gap-2">
+              {/* Somente leitura: derivado no servidor, nunca digitado a mão. */}
               <span className="font-medium">Pegada kg CO₂e por kg produzido:</span>
-              {semDados(passaporte.kg_co2e_por_kg_produzido) ? (
-                <Badge variant="outline">indisponível</Badge>
-              ) : (
+              {kgDisponivel ? (
                 <>
-                  <span>{passaporte.kg_co2e_por_kg_produzido!.toFixed(2)} kg CO₂e/kg</span>
+                  <span className="font-mono">{kgValor!.toFixed(2)} kg CO₂e/kg</span>
                   <Badge
                     variant={
                       passaporte.fonte_dados === 'lotes_plataforma' ? 'default' : 'secondary'
@@ -200,6 +214,19 @@ export function PassaporteFornecedorSection() {
                       ? 'validado'
                       : 'ESTIMATIVA (dMRV)'}
                   </Badge>
+                  <span className="basis-full text-xs text-muted-foreground">
+                    Proveniência: lote {kgLote} · apurado em{' '}
+                    <time dateTime={kgApuradoEm}>{kgDataFormatada}</time> (derivado automaticamente
+                    dos itens apurados do lote — não editável)
+                  </span>
+                </>
+              ) : (
+                <>
+                  <Badge variant="outline">indisponível — importe um lote</Badge>
+                  <span className="basis-full text-xs text-muted-foreground">
+                    Valor derivado automaticamente dos itens apurados do lote importado — não
+                    editável.
+                  </span>
                 </>
               )}
             </li>
