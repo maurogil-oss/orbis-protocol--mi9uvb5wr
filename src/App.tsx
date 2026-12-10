@@ -53,6 +53,7 @@ import CentralRadarPage from './pages/CentralRadarPage'
 import PassaportePublicoPage from './pages/PassaportePublicoPage'
 import PassaporteLotePublicoPage from './pages/PassaporteLotePublicoPage'
 import PassaporteFornecedorPublicoPage from './pages/PassaporteFornecedorPublicoPage'
+import { PassaporteCompartilhadoPage } from './pages/PassaporteCompartilhadoPage'
 import { ConferenciaLastroPublicaPage } from './pages/ConferenciaLastroPublicaPage'
 import { DcpDemonstracaoPublicaPage } from './pages/DcpDemonstracaoPublicaPage'
 import DcpCorporativoDemoPage from './pages/DcpCorporativoDemoPage'
@@ -148,6 +149,11 @@ const App = () => (
             <Route
               path="/passaporte-fornecedor/:token"
               element={<PassaporteFornecedorPublicoPage />}
+            />
+            {/* Visão do comprador com revelação seletiva (apenas os 4 indicadores liberados) */}
+            <Route
+              path="/passaporte-compartilhado/:token"
+              element={<PassaporteCompartilhadoPage />}
             />
             {/* Página pública de conferência de Lastro de Circularidade (Decreto 11.413/2023) */}
             <Route

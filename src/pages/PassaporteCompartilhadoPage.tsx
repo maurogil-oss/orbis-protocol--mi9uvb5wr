@@ -7,7 +7,7 @@ import {
   type RespostaPassaporteCompartilhado,
 } from '@/services/passaporteFornecedorService'
 
-export function PassaporteCompartilhadoView() {
+export function PassaporteCompartilhadoPage() {
   const { token } = useParams<{ token: string }>()
   const [estado, setEstado] = useState<
     | { tipo: 'carregando' }
