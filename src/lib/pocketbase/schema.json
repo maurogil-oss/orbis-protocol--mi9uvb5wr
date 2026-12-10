@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T13:24:46.621Z",
+  "generatedAt": "2026-12-10T13:55:22.064Z",
   "collections": [
     {
       "name": "users",
@@ -2428,6 +2428,13 @@
           "required": false,
           "system": false,
           "autodateTriggers": ["onCreate", "onUpdate"]
+        },
+        {
+          "name": "fonte_dados",
+          "type": "select",
+          "required": false,
+          "system": false,
+          "selectValues": ["lotes_plataforma", "manual_estimativa"]
         }
       ],
       "indexes": [
@@ -6380,6 +6387,82 @@
       "indexes": [
         "CREATE UNIQUE INDEX idx_convites_acp_token ON convites_acp (token)",
         "CREATE INDEX idx_convites_acp_status_email ON convites_acp (status, email)"
+      ]
+    },
+    {
+      "name": "compartilhamentos_passaportes",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.id != '' && (criado_por = @request.auth.id || @request.auth.role = 'admin' || @request.auth.role = 'perito')",
+        "view": "@request.auth.id != '' && (criado_por = @request.auth.id || @request.auth.role = 'admin' || @request.auth.role = 'perito')",
+        "create": "@request.auth.id != ''",
+        "update": "@request.auth.id != '' && (criado_por = @request.auth.id || @request.auth.role = 'admin' || @request.auth.role = 'perito')",
+        "delete": "@request.auth.id != '' && (criado_por = @request.auth.id || @request.auth.role = 'admin' || @request.auth.role = 'perito')"
+      },
+      "fields": [
+        {
+          "name": "passaporte",
+          "type": "relation",
+          "required": true,
+          "system": false,
+          "collectionRef": "fornecedores_passaportes"
+        },
+        {
+          "name": "criado_por",
+          "type": "relation",
+          "required": true,
+          "system": false,
+          "collectionRef": "users"
+        },
+        {
+          "name": "comprador_nome",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "comprador_email",
+          "type": "email",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "token",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "indicadores_json",
+          "type": "json",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "ativo",
+          "type": "bool",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX idx_comp_pass_token ON compartilhamentos_passaportes (token)",
+        "CREATE INDEX idx_comp_pass_passaporte ON compartilhamentos_passaportes (passaporte)",
+        "CREATE INDEX idx_comp_pass_criado_por ON compartilhamentos_passaportes (criado_por)"
       ]
     }
   ]
