@@ -163,8 +163,10 @@ describe('Nova Home Orbis Protocol - Rodada 1 Completa', () => {
     expect(screen.getByText('Exemplo')).toBeDefined()
     expect(screen.getByText('Documento ilustrativo')).toBeDefined()
 
-    // Termo obrigatório
-    expect(screen.getAllByText('Atestado Orbis (com ART/RRT)').length).toBeGreaterThanOrEqual(1)
+    // Termo obrigatório (sem menção a ART/RRT)
+    expect(screen.getAllByText('Atestado Orbis').length).toBeGreaterThanOrEqual(1)
+    expect(document.body.textContent).not.toContain('ART')
+    expect(document.body.textContent).not.toContain('RRT')
 
     // Estrutura do lote de referência sem dados sensíveis
     expect(screen.getByText('VERTEC-IW29-2022')).toBeDefined()

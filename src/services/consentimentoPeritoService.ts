@@ -81,7 +81,6 @@ export interface DadosPeritoExibicao {
     conselho?: string
     registro?: string
     uf?: string
-    art?: string
   }
 }
 
@@ -95,14 +94,14 @@ export function normalizarRegistroProfissional(valor?: string): string {
 
 /**
  * Aplica mascaramento parcial LGPD por padrão nos dados do perito responsável.
- * Exemplo de saída: "Eng. Responsável • ART ***-SP" ou "CREA-PR ***.940/D • Eng. Responsável"
+ * Exemplo de saída: "Eng. Responsável • CREA-SP ***" ou "CREA-PR ***.940/D • Eng. Responsável"
  */
 export function formatarPeritoComMascaramentoPadrao(
   rawResponsavel?: string,
   ufFallback: string = 'SP',
 ): string {
   if (!rawResponsavel || !rawResponsavel.trim()) {
-    return `Eng. Responsável • ART ***-${ufFallback}`
+    return `Eng. Responsável • CREA-${ufFallback} ***`
   }
 
   const str = rawResponsavel.trim()
@@ -116,21 +115,21 @@ export function formatarPeritoComMascaramentoPadrao(
   const ufMatch = str.match(/CREA-([A-Z]{2})/i) || str.match(/-([A-Z]{2})\b/i)
   const uf = ufMatch ? ufMatch[1].toUpperCase() : ufFallback
 
-  // Extrair números do CREA para mascarar parte (ex: 182.940/D -> ***.940/D)
+  // Extrair números do registro para mascarar parte (ex: 182.940/D -> ***.940/D)
   const creaNumMatch = str.match(/(\d{1,3})[.\s]?(\d{3,4})([/-][A-Z0-9]+)?/i)
   if (creaNumMatch) {
     const finalDigits = creaNumMatch[2]
     const sufixo = creaNumMatch[3] || ''
-    return `Eng. Responsável • CREA-${uf} ***.${finalDigits}${sufixo} • ART ***-${uf}`
+    return `Eng. Responsável • CREA-${uf} ***.${finalDigits}${sufixo}`
   }
 
-  return `Eng. Responsável • ART ***-${uf}`
+  return `Eng. Responsável • CREA-${uf} ***`
 }
 
 /**
  * Resolve a exibição do perito:
  * - Se houver consentimento formal ativo no backend (ou passado diretamente), exibe os dados completos
- * - Por padrão, aplica mascaramento parcial ("Eng. Responsável • ART ***-SP")
+ * - Por padrão, aplica mascaramento parcial ("Eng. Responsável • ***-SP")
  */
 export function resolverExibicaoPerito(
   rawResponsavel?: string,
@@ -142,13 +141,10 @@ export function resolverExibicaoPerito(
       : 'CREA'
     const reg = consentimentoAtivo.registro_profissional || ''
     const nome = consentimentoAtivo.nome_completo || ''
-    const art = consentimentoAtivo.numero_art_rrt
-      ? ` • ART ${consentimentoAtivo.numero_art_rrt}`
-      : ''
 
     const textoCompleto = nome
-      ? `${conselhoUf} ${reg} - ${nome}${art}`.trim()
-      : (rawResponsavel || `${conselhoUf} ${reg}${art}`).trim()
+      ? `${conselhoUf} ${reg} - ${nome}`.trim()
+      : (rawResponsavel || `${conselhoUf} ${reg}`).trim()
 
     return {
       mascarado: false,
@@ -161,7 +157,6 @@ export function resolverExibicaoPerito(
         conselho: consentimentoAtivo.conselho_tipo,
         registro: consentimentoAtivo.registro_profissional,
         uf: consentimentoAtivo.registro_uf,
-        art: consentimentoAtivo.numero_art_rrt,
       },
     }
   }

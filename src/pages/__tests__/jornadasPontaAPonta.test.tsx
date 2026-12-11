@@ -298,8 +298,9 @@ describe('Rodada 6 — Teste das 5 Jornadas Ponta a Ponta (E2E)', () => {
       // Produto central: Extrato por Nota Fiscal
       expect(screen.getByText(/Extrato por Nota Fiscal \(Pegada de Carbono\)/i)).toBeDefined()
 
-      // Atestado Orbis com ART/RRT (termo canônico)
-      expect(screen.getByText(/Atestado de Conformidade Orbis \(com ART\/RRT\)/i)).toBeDefined()
+      // Atestado Orbis (termo canônico, sem menção a ART/RRT)
+      expect(screen.getByText(/Atestado de Conformidade Orbis/i)).toBeDefined()
+      expect(document.body.textContent).not.toContain('ART/RRT')
 
       // Dossiê de Escopo 3 deve estar PRESENTE e destacado
       expect(screen.getByText(/DOSSIÊ DE ESCOPO 3 \(INSETTING CIRCULAR\)/i)).toBeDefined()

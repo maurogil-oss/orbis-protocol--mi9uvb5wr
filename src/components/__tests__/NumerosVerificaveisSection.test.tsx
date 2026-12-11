@@ -35,8 +35,20 @@ describe('NumerosVerificaveisSection Component (Caso Real VERTEC)', () => {
     // 1.223 kgCO₂e evitado preliminar
     expect(screen.getByText('1.223 kgCO₂e')).toBeDefined()
     expect(screen.getByText('evitado preliminar')).toBeDefined()
-    // Atestado Orbis com ART/RRT
-    expect(screen.getByText('Com ART/RRT')).toBeDefined()
+    // Atestado Orbis (sem menção a ART/RRT)
+    expect(screen.getByText('Atestado Orbis')).toBeDefined()
+    expect(screen.getByText('Atestado de Conformidade Orbis')).toBeDefined()
+  })
+
+  it('não exibe ART nem RRT em nenhum texto do componente', () => {
+    const { container } = render(
+      <MemoryRouter>
+        <NumerosVerificaveisSection />
+      </MemoryRouter>,
+    )
+
+    expect(container.textContent).not.toContain('ART')
+    expect(container.textContent).not.toContain('RRT')
   })
 
   it('renderiza o badge Real de origem', () => {

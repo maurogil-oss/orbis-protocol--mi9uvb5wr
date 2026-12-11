@@ -87,10 +87,12 @@ describe('Página Pública /fatores - Métricas e Referências', () => {
   it('deve aplicar terminologia canônica e não utilizar termos proibidos no texto público', () => {
     renderComponent()
 
-    // Deve usar "Atestado de Conformidade Orbis (com ART/RRT)" ou "Atestado Orbis"
-    expect(
-      screen.getAllByText(/Atestado de Conformidade Orbis \(com ART\/RRT\)/i).length,
-    ).toBeGreaterThan(0)
+    // Deve usar "Atestado de Conformidade Orbis" / "Atestado Orbis", sem ART/RRT
+    expect(screen.getAllByText(/Atestado de Conformidade Orbis/i).length).toBeGreaterThan(0)
+    expect(screen.getAllByText(/Atestado Orbis/i).length).toBeGreaterThan(0)
+
+    expect(document.body.textContent).not.toContain('ART')
+    expect(document.body.textContent).not.toContain('RRT')
 
     const textoCompleto = document.body.textContent || ''
     // PROIBIDO "Selo Oficial" e "Certificado" / "Certificação"

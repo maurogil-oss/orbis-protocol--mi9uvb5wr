@@ -63,7 +63,7 @@ export const LINHAS_CREDITO_VERDE: LinhaCreditoVerde[] = [
     ],
     exigenciasDocumentais: [
       'Inventário corporativo de GEE (Escopo 1 e 2)',
-      'Laudo técnico de viabilidade ambiental com ART/RRT',
+      'Laudo técnico de viabilidade ambiental, com vínculo de responsabilidade técnica quando designado',
       'Plano de investimento e redução projetada de tCO₂e',
       'Certidões negativas fiscais e ambientais vigentes',
     ],
@@ -234,7 +234,7 @@ export const LINHAS_CREDITO_VERDE: LinhaCreditoVerde[] = [
     ],
     evidenciasQueOrbisAtende: [
       'Dossiê com métricas de Escopo 1 (combustíveis e agroquímicos) e Escopo 2',
-      'Laudo técnico padronizado com ART/RRT acoplada',
+      'Laudo técnico padronizado, com vínculo de responsabilidade técnica quando designado',
     ],
     criteriosEnquadramento: [
       'Aquisição de sistemas fotovoltaicos, irrigação de alta precisão ou biogás',

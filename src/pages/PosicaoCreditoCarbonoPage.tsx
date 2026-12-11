@@ -41,7 +41,7 @@ const FAQS_CREDITO_CARBONO: FaqItem[] = [
   {
     pergunta: 'Quem valida os cálculos e dados hoje?',
     resposta:
-      'A rastreabilidade dos dados primários (notas fiscais, chassis, manifestos e fatores oficiais do DM-ORB-001) é assegurada criptograficamente por hash SHA-256 no verificador público. No nível pericial, peritos técnicos habilitados (engenheiros com CREA emitindo ART ou arquitetos com CAU emitindo RRT) assinam o Atestado Orbis. Para fins corporativos de inventário (GHG Protocol e ISO 14064-1), os dados alimentam o relatório da empresa compradora, que é submetido à sua própria auditoria independente de sustentabilidade.',
+      'A rastreabilidade dos dados primários (notas fiscais, chassis, manifestos e fatores oficiais do DM-ORB-001) é assegurada criptograficamente por hash SHA-256 no verificador público. No nível pericial, quando houver responsável técnico designado, o Atestado Orbis é assinado pelo perito técnico habilitado responsável. Para fins corporativos de inventário (GHG Protocol e ISO 14064-1), os dados alimentam o relatório da empresa compradora, que é submetido à sua própria auditoria independente de sustentabilidade.',
   },
   {
     pergunta: 'A Orbis pretende emitir créditos no futuro se as metodologias forem aprovadas?',

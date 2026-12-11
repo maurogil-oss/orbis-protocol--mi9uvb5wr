@@ -250,9 +250,10 @@ describe('Páginas de Posição Pública: /posicao-credito-carbono e /posicao-es
         ),
       ).toBeDefined()
       expect(screen.getByText(/ABNT NBR ISO 14064-3/i)).toBeDefined()
-      expect(
-        screen.getAllByText(/Atestado de Conformidade Orbis \(com ART\/RRT\)/i).length,
-      ).toBeGreaterThanOrEqual(1)
+      expect(screen.getAllByText(/Atestado de Conformidade Orbis/i).length).toBeGreaterThanOrEqual(
+        1,
+      )
+      expect(document.body.textContent).not.toContain('ART/RRT')
       expect(
         screen.getByText(/como evidência primária auditável da cadeia de valor/i),
       ).toBeDefined()
@@ -297,9 +298,12 @@ describe('Páginas de Posição Pública: /posicao-credito-carbono e /posicao-es
       expect(texto).not.toContain('Certificado Orbis')
       expect(texto).not.toContain('Certificação Orbis')
       expect(texto).not.toContain('homologado pela Orbis')
-      // Usa termos canônicos
-      expect(texto).toContain('Atestado de Conformidade Orbis (com ART/RRT)')
+      // Usa termos canônicos (sem menção a ART/RRT)
+      expect(texto).toContain('Atestado de Conformidade Orbis')
       expect(texto).toContain('Atestado Orbis')
+      expect(texto).not.toContain('ART/RRT')
+      expect(texto).not.toContain('RRT')
+      expect(texto).not.toContain('ART')
     })
 
     it('Página 2 não contém "Selo Oficial", "certificado de redução" como produto nem "homologado"', () => {

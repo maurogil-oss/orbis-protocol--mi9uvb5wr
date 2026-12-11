@@ -51,7 +51,7 @@ export interface DadosRelatorioDossie {
     geradoPorNome?: string
     geradoPorRole?: string
     demonstracao?: boolean
-    // Credenciamento do Perito Técnico (ART/RRT, CREA/CRC)
+    // Credenciamento do Perito Técnico (conselho/registro, quando houver responsável técnico designado)
     peritoCredenciado?: {
       nome: string
       conselho: string
@@ -1228,7 +1228,7 @@ export function gerarHtmlRelatorioDossie(dados: DadosRelatorioDossie, hashSha256
         <strong>CHANCELA DE RESPONSABILIDADE TÉCNICA (PERITO HOMOLOGADO):</strong><br/>
         Responsável Técnico: <strong>${dados.identificacao.peritoCredenciado.nome}</strong> • 
         Registro: <strong>${dados.identificacao.peritoCredenciado.conselho}-${dados.identificacao.peritoCredenciado.uf} ${dados.identificacao.peritoCredenciado.registro}</strong><br/>
-        ${dados.identificacao.peritoCredenciado.numeroArtRrt ? `Referência ART / RRT: <strong>${dados.identificacao.peritoCredenciado.numeroArtRrt}</strong> • ` : ''}
+
         Termo de Credenciamento: <strong>${dados.identificacao.peritoCredenciado.termoVersao || 'v1.0-2025'}</strong><br/>
         Declaração de independência: <strong>${dados.identificacao.peritoCredenciado.declaracaoIndependencia || 'não registrada na emissão'}</strong>
       </div>
@@ -2374,7 +2374,7 @@ export function gerarHtmlDemonstracaoOrientada(
         <div class="card-label">Órgãos de Controle & Fiscalização</div>
         <div style="font-size: 9pt; font-weight: 700; color: #111827; margin: 2px 0;">Laudo Pericial dMRV</div>
         <div class="card-desc">
-          Memória de cálculo, fatores MCTI/IPCC, registro de ART e hash canônico SHA-256 para comprovação no SBCE.
+          Memória de cálculo, fatores MCTI/IPCC e hash canônico SHA-256 para comprovação no SBCE.
         </div>
       </div>
 
@@ -2419,7 +2419,7 @@ export function gerarHtmlDemonstracaoOrientada(
 
     <div class="disclaimer-box" style="margin-top: 14px;">
       <strong>AVISO LEGAL REGULATÓRIO & MARCA PEDAGÓGICA:</strong><br/>
-      Este documento foi gerado a partir do <strong>Modo Demonstração Orientada (/demo)</strong> da plataforma Orbis Protocol, utilizando dados do lote veicular homologado Renault Clio (baixa DETRAN ${clioBaixa}) e do modelo didático de 12 documentos fiscais. Destina-se à demonstração de capacidades técnicas, probatórias e metodológicas de auditoria ambiental e tributária, não gerando efeitos fiscais reais nem substituindo laudo pericial definitivo formalizado por perito credenciado com ART/RRT.
+      Este documento foi gerado a partir do <strong>Modo Demonstração Orientada (/demo)</strong> da plataforma Orbis Protocol, utilizando dados do lote veicular de referência Renault Clio (baixa DETRAN ${clioBaixa}) e do modelo didático de 12 documentos fiscais. Destina-se à demonstração de capacidades técnicas, probatórias e metodológicas de auditoria ambiental e tributária, não gerando efeitos fiscais reais nem substituindo laudo pericial definitivo formalizado por perito credenciado, com vínculo de responsabilidade técnica quando designado.
     </div>
 
     <div class="footer-fixed">
