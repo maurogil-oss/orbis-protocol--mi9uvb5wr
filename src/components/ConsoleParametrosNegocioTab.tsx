@@ -444,7 +444,7 @@ export const ConsoleParametrosNegocioTab: React.FC<ConsoleParametrosNegocioTabPr
             <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#0A1628] border border-slate-200 dark:border-slate-800 space-y-2">
               <div>
                 <span className="text-[10px] text-slate-500 dark:text-[#94A3B8] uppercase font-mono block">
-                  Produto 2 (Avulso com ART)
+                  Produto 2 (Avulso Pericial)
                 </span>
                 <strong className="text-sm text-slate-900 dark:text-[#F8FAFC] block">
                   Laudo Pericial (MOVER)

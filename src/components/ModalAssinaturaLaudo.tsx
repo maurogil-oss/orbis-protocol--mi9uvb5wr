@@ -251,7 +251,7 @@ export function ModalAssinaturaLaudo({
                 id="obsDeclaracaoIndependencia"
                 value={observacaoDeclaracao}
                 onChange={(e) => setObservacaoDeclaracao(e.target.value)}
-                placeholder="Ex.: prestador autônomo sem vínculo societário / credenciado sob ART..."
+                placeholder="Ex.: prestador autônomo sem vínculo societário / credenciado na rede pericial..."
                 disabled={assinando}
                 rows={2}
                 className="bg-[#0A0E12] border-[rgba(244,247,250,0.15)] text-[#F4F7FA] text-xs resize-none"

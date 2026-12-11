@@ -152,7 +152,7 @@ export function MeusDocumentosHub({
           </div>
         </div>
 
-        {/* 2. LAUDO PERICIAL & ATESTADO ORBIS COM ART/RRT */}
+        {/* 2. LAUDO PERICIAL & ATESTADO ORBIS */}
         <div className="p-5 rounded-2xl bg-white dark:bg-[#111820] border border-slate-200 dark:border-[rgba(244,247,250,0.1)] hover:border-[#12B886]/40 transition-all flex flex-col justify-between shadow-sm">
           <div className="space-y-3">
             <div className="flex items-center justify-between">
@@ -160,12 +160,12 @@ export function MeusDocumentosHub({
                 <ShieldCheck className="w-4 h-4" />
               </span>
               <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-100 dark:bg-[#D9B36C]/20 text-amber-800 dark:text-[#D9B36C] font-bold uppercase">
-                ART/RRT Vinculada
+                Validado / Confirmado
               </span>
             </div>
             <div>
               <h3 className="font-heading font-bold text-sm text-slate-900 dark:text-[#F4F7FA]">
-                Atestado de Conformidade Orbis (com ART/RRT)
+                Atestado de Conformidade Orbis
               </h3>
               <p className="text-xs text-slate-600 dark:text-[#93A3B5] mt-1">
                 Laudo pericial com hash SHA-256 e validação pública direta via Verificador.

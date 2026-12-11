@@ -189,7 +189,7 @@ export const TabelaPublicaHonorariosSection: React.FC = () => {
                     <td className="p-4 whitespace-nowrap">
                       <span className="text-[10px] uppercase font-bold text-slate-700 dark:text-[#F4F7FA] flex items-center gap-1">
                         <FileCheck2 className="w-3.5 h-3.5 text-[#12B886]" />
-                        ART / RRT Obrigatória
+                        Validado / Confirmado
                       </span>
                     </td>
                   </tr>
@@ -235,13 +235,13 @@ export const TabelaPublicaHonorariosSection: React.FC = () => {
           <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#0A0E12] border border-slate-200 dark:border-slate-800 space-y-2">
             <strong className="text-slate-900 dark:text-[#F4F7FA] block text-sm flex items-center gap-1.5">
               <FileCheck2 className="w-4 h-4 text-[#12B886]" />
-              Anotação de Responsabilidade Técnica (ART / RRT)
+              Responsabilidade Técnica
             </strong>
             <p>
-              Todo laudo técnico emitido no ecossistema Orbis Protocol deve obrigatoriamente possuir
-              a Anotação de Responsabilidade Técnica (ART no CREA, TRT no CFT ou RRT no CAU)
-              acoplada ao corpo do documento, identificando o perito responsável e garantindo valor
-              probatório autônomo perante o Poder Judiciário e órgãos ambientais.
+              Todo laudo técnico emitido no ecossistema Orbis Protocol passa pelo processo pericial
+              de validação e confirmação, com o vínculo formal de responsabilidade técnica do
+              profissional habilitado acoplado ao corpo do documento quando designado, garantindo
+              valor probatório perante o Poder Judiciário e órgãos ambientais.
             </p>
             <p className="text-[11px] text-slate-500 dark:text-slate-400">
               A responsabilidade pelo conteúdo do laudo, amostragem e diligências in loco recai

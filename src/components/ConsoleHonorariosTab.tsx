@@ -508,7 +508,7 @@ export const ConsoleHonorariosTab: React.FC<ConsoleHonorariosTabProps> = ({ isRe
                     className="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-[#0A0E12] border border-slate-300 dark:border-[rgba(244,247,250,0.15)] text-slate-900 dark:text-[#F4F7FA]"
                   >
                     <option value="laudo_lote_cdverde">Laudo Pericial de Lote dMRV</option>
-                    <option value="atestado_orbis_verificacao">Atestado Orbis (com ART/RRT)</option>
+                    <option value="atestado_orbis_verificacao">Atestado Orbis</option>
                     <option value="auditoria_f6_reproducao">
                       Auditoria F6 (Reprodução de Cálculo)
                     </option>
@@ -527,7 +527,7 @@ export const ConsoleHonorariosTab: React.FC<ConsoleHonorariosTabProps> = ({ isRe
                   required
                   value={novoForm.titulo_laudo}
                   onChange={(e) => setNovoForm({ ...novoForm, titulo_laudo: e.target.value })}
-                  placeholder="Ex: Atestado Orbis (com ART/RRT) — Verificação dMRV e Conformidade"
+                  placeholder="Ex: Atestado Orbis — Verificação dMRV e Conformidade"
                   className="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-[#0A0E12] border border-slate-300 dark:border-[rgba(244,247,250,0.15)] text-slate-900 dark:text-[#F4F7FA]"
                 />
               </div>
@@ -586,7 +586,7 @@ export const ConsoleHonorariosTab: React.FC<ConsoleHonorariosTabProps> = ({ isRe
                   rows={2}
                   value={novoForm.observacoes}
                   onChange={(e) => setNovoForm({ ...novoForm, observacoes: e.target.value })}
-                  placeholder="Escopo da perícia, anotação ART/RRT e responsabilidade técnica..."
+                  placeholder="Escopo da perícia e responsabilidade técnica (quando designada)..."
                   className="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-[#0A0E12] border border-slate-300 dark:border-[rgba(244,247,250,0.15)] text-slate-900 dark:text-[#F4F7FA]"
                 />
               </div>

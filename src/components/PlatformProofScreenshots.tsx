@@ -25,13 +25,13 @@ export interface PlatformProofScreenshotsProps {
 /**
  * PlatformProofScreenshots
  * Seção de Prova Unificada do Orbis Protocol:
- * Integra o Exemplo de Atestado Orbis (com ART/RRT) e as telas reais da plataforma
+ * Integra o Exemplo de Atestado Orbis e as telas reais da plataforma
  * (Central de Radar, Verificador de Atestados e Passaporte Digital) numa única seção coesa,
  * evitando duas seções visuais consecutivas e compactando a home.
  *
  * Preserva:
  * - Selos "Exemplo" e "Documento ilustrativo" no Atestado
- * - Termo oficial "Atestado Orbis (com ART/RRT)" (sem "Certificado" / "Selo Oficial")
+ * - Termo oficial "Atestado Orbis" (sem "Certificado" / "Selo Oficial")
  * - Layout Linear refinado com suporte a claro/escuro corporativo
  * - Navegação acessível com alvos >= 44px
  */

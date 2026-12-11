@@ -63,7 +63,7 @@ export interface ResumoPendenciasLote {
 export const ROTULOS_TIPOS_PENDENCIA: Record<TipoPendenciaColeta, string> = {
   nota_fiscal_destinador: 'Nota Fiscal do Destinador / Reciclador',
   foto_pesagem: 'Foto / Registro de Pesagem',
-  art_responsavel_tecnico: 'ART do Responsável Técnico (CREA/CFT)',
+  art_responsavel_tecnico: 'Responsabilidade Técnica do Desmonte (quando designada)',
   baixa_detran: 'Comprovante de Baixa DETRAN',
   mtr_sinir: 'Manifesto de Transporte (MTR / SINIR)',
   termo_descontaminacao: 'Termo de Descontaminação / Drenagem',

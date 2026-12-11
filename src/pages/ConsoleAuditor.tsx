@@ -457,7 +457,7 @@ export default function ConsoleAuditor() {
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 dark:bg-[#111820] border border-amber-300 dark:border-[#D9B36C]/40 text-amber-800 dark:text-[#D9B36C] text-xs font-semibold tracking-wider uppercase mb-3">
               <ShieldCheck className="w-4 h-4 text-amber-700 dark:text-[#D9B36C]" />
-              AMBIENTE PERICIAL • NBC TO 3000 & ART • PAINEL DO AUDITOR
+              AMBIENTE PERICIAL • NBC TO 3000 • PAINEL DO AUDITOR
             </div>
             <h1 className="font-heading font-extrabold text-2xl sm:text-4xl text-slate-900 dark:text-[#F4F7FA]">
               PAINEL DE LEADS PRIORIZADOS & AUDITORIA
@@ -527,25 +527,25 @@ export default function ConsoleAuditor() {
             }`}
           >
             <Award className="w-4 h-4" />
-            <span>Credenciamentos ART/RRT ({credenciamentos.length})</span>
+            <span>Credenciamentos Periciais ({credenciamentos.length})</span>
           </button>
         </div>
 
         {activeTab === 'credenciamentos' ? (
-          /* ABA CREDENCIAMENTOS DE PERITO: FILA DE HOMOLOGAÇÃO ART/RRT */
+          /* ABA CREDENCIAMENTOS DE PERITO: FILA DE VALIDAÇÃO DOCUMENTAL */
           <div className="space-y-6 animate-fade-in">
             <div className="p-6 rounded-2xl bg-white dark:bg-[#111820] border border-slate-200 dark:border-[rgba(244,247,250,0.12)] space-y-4 shadow-sm">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <span className="text-[10px] font-bold uppercase text-[#12B886] block">
-                    Homologação Pericial • CREA / CRC / CRQ
+                    Validação Pericial • CREA / CRC / CRQ
                   </span>
                   <h2 className="font-heading font-extrabold text-xl text-slate-900 dark:text-[#F4F7FA]">
                     FILA DE CREDENCIAMENTO DE PERITOS TÉCNICOS
                   </h2>
                   <p className="text-xs text-slate-600 dark:text-[#93A3B5] mt-1">
-                    Conferência documental de ART/RRT. Ao aprovar, o usuário recebe perfil pericial
-                    e instrução para login.
+                    Conferência documental e do vínculo de responsabilidade técnica (quando
+                    designado). Ao aprovar, o usuário recebe perfil pericial e instrução para login.
                   </p>
                 </div>
 
@@ -637,15 +637,15 @@ export default function ConsoleAuditor() {
                           </div>
                           <div>
                             <span className="text-slate-500 dark:text-[#93A3B5] block">
-                              ART / RRT:
+                              Vínculo de Responsabilidade Técnica:
                             </span>
                             <span className="font-mono text-amber-700 dark:text-[#D9B36C] font-semibold">
-                              {c.numero_art_rrt || 'Não informado'}
+                              {c.numero_art_rrt || 'Quando designado'}
                             </span>
                           </div>
                         </div>
 
-                        {/* Áreas de Atuação e Arquivo ART */}
+                        {/* Áreas de Atuação e Documento de Credencial */}
                         <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200 dark:border-[rgba(244,247,250,0.06)] text-[11px]">
                           <div className="flex items-center gap-1.5 flex-wrap">
                             <span className="text-slate-500 dark:text-[#93A3B5]">
@@ -671,7 +671,7 @@ export default function ConsoleAuditor() {
                                 className="px-3 py-1 rounded bg-white dark:bg-[#16202B] border border-slate-200 dark:border-[rgba(244,247,250,0.15)] text-[#12B886] hover:underline flex items-center gap-1 shadow-sm"
                               >
                                 <FileCheck2 className="w-3.5 h-3.5" />
-                                <span>Ver Documento ART/RRT</span>
+                                <span>Ver Documento de Credencial</span>
                               </a>
                             )}
                           </div>
@@ -702,7 +702,7 @@ export default function ConsoleAuditor() {
                                       aprovado_por: user?.email || 'auditor_orbis',
                                       data_decisao: new Date().toISOString(),
                                       observacao_auditor:
-                                        'Credenciamento homologado com ART/RRT deferida.',
+                                        'Credenciamento validado e confirmado pela auditoria.',
                                     })
                                     alert(
                                       `Credenciamento aprovado! O perito pode agora acessar com ${c.email_corporativo}.`,
@@ -727,7 +727,7 @@ export default function ConsoleAuditor() {
                                 onClick={async () => {
                                   const mot = prompt(
                                     'Motivo da rejeição:',
-                                    'Documentação divergente ou ART vencida.',
+                                    'Documentação divergente ou credencial pericial vencida.',
                                   )
                                   if (!mot) return
                                   setIsProcessandoCred(c.id)

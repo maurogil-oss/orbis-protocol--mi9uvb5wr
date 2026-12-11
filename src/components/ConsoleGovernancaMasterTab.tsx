@@ -90,7 +90,7 @@ export const PAPEIS_PERMITIDOS_GOVERNANCA = [
   {
     id: 'perito',
     nome: 'Perito Técnico',
-    desc: 'Lotes designados e laudos periciais que emite com ART',
+    desc: 'Lotes designados e laudos periciais que emite',
   },
   {
     id: 'parceiro',
@@ -1728,8 +1728,8 @@ export const ConsoleGovernancaMasterTab: React.FC<ConsoleGovernancaMasterTabProp
               </span>
             </div>
             <p className="text-xs text-slate-600 dark:text-[#94A3B8] leading-relaxed">
-              Acesso aos lotes designados e dossiês que emite sob chancela CREA/CRC com número de
-              ART/RRT homologado pelo auditor.
+              Acesso aos lotes designados e dossiês que emite sob chancela CREA/CRC, com
+              responsabilidade técnica vinculada quando designada.
             </p>
           </div>
 

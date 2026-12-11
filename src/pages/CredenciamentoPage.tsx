@@ -25,7 +25,7 @@ export default function CredenciamentoPeritoPage() {
   useSeo({
     title: 'Credenciamento de Perito Técnico Oficial — Orbis Protocol',
     description:
-      'Habilitação de peritos técnicos (CREA/CRC/CRQ/CFT/CAU) para homologação de laudos periciais dMRV e emissão de ART/RRT no Orbis Protocol.',
+      'Habilitação de peritos técnicos (CREA/CRC/CRQ/CFT/CAU) para validação de laudos periciais dMRV no Orbis Protocol.',
   })
 
   const { user, isAuthenticated } = useAuth()
@@ -120,7 +120,7 @@ export default function CredenciamentoPeritoPage() {
         <div className="text-center mb-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#12B886]/10 border border-[#12B886]/40 text-[#12B886] text-xs font-semibold tracking-wider uppercase mb-4">
             <BadgeCheck className="w-4 h-4 text-[#12B886]" />
-            CORPO TÉCNICO & HOMOLOGAÇÃO ART / RRT
+            CORPO TÉCNICO & CREDENCIAMENTO PERICIAL
           </div>
           <h1 className="font-heading font-black text-2xl sm:text-4xl text-[#F4F7FA] tracking-tight mb-3">
             Credenciamento de Perito Técnico Oficial
@@ -177,8 +177,8 @@ export default function CredenciamentoPeritoPage() {
               cadastro na plataforma com este mesmo endereço para que suas permissões de "perito"
               sejam vinculadas automaticamente.
               <br />
-              3. Após aprovação, suas assinaturas e ART/RRT constarão oficialmente nos laudos
-              exportados.
+              3. Após aprovação, sua assinatura pericial constará nos laudos exportados e, quando
+              houver responsável técnico designado, o vínculo formal correspondente.
             </div>
 
             <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -381,7 +381,7 @@ export default function CredenciamentoPeritoPage() {
               </div>
             </div>
 
-            {/* SEÇÃO 3: DOCUMENTAÇÃO COMPROBATÓRIA (ART / RRT) */}
+            {/* SEÇÃO 3: DOCUMENTAÇÃO COMPROBATÓRIA */}
             <div className="p-6 sm:p-8 rounded-3xl bg-[#111820] border border-[rgba(244,247,250,0.1)] space-y-4">
               <div className="flex items-center gap-3 border-b border-[rgba(244,247,250,0.08)] pb-4">
                 <div className="p-2 rounded-xl bg-[#3B82F6]/10 text-[#3B82F6]">
@@ -389,10 +389,11 @@ export default function CredenciamentoPeritoPage() {
                 </div>
                 <div>
                   <h2 className="font-heading font-extrabold text-base sm:text-lg text-[#F4F7FA]">
-                    3. Documentação Comprobatória (ART / RRT)
+                    3. Documentação Comprobatória (Vínculo de Responsabilidade Técnica)
                   </h2>
                   <p className="text-xs text-[#93A3B5]">
-                    Referência e upload da Anotação de Responsabilidade Técnica ou RRT do Conselho
+                    Referência e upload do comprovante de registro no conselho de classe e, quando
+                    houver responsável técnico designado, do vínculo formal correspondente
                   </p>
                 </div>
               </div>
@@ -400,24 +401,24 @@ export default function CredenciamentoPeritoPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-medium text-[#93A3B5] mb-1.5">
-                    Número da ART / RRT Ativa (Opcional se anexar arquivo)
+                    Número do vínculo de responsabilidade técnica (Opcional se anexar arquivo)
                   </label>
                   <input
                     type="text"
                     value={formData.numero_art_rrt}
                     onChange={(e) => setFormData({ ...formData, numero_art_rrt: e.target.value })}
-                    placeholder="Ex.: ART-2025-098124-SP"
+                    placeholder="Ex.: RT-2025-098124-SP"
                     className="w-full px-4 py-2.5 rounded-xl bg-[#0A0E12] border border-[rgba(244,247,250,0.12)] text-[#F4F7FA] text-xs focus:border-[#12B886] outline-none font-mono"
                   />
                   <p className="text-[10px] text-[#93A3B5] mt-1">
-                    Este número figurará na chancela oficial de assinatura dos laudos periciais
-                    gerados.
+                    Quando o responsável técnico for designado, este vínculo figurará na chancela de
+                    assinatura dos laudos periciais gerados.
                   </p>
                 </div>
 
                 <div>
                   <label className="block text-xs font-medium text-[#93A3B5] mb-1.5">
-                    Upload da ART/RRT ou Carteira Profissional (PDF/Imagem)
+                    Upload do Comprovante de Registro ou Credencial Pericial (PDF/Imagem)
                   </label>
                   <input
                     type="file"
@@ -428,7 +429,7 @@ export default function CredenciamentoPeritoPage() {
                   <p className="text-[10px] text-[#93A3B5] mt-1">
                     {formData.documento_art_arquivo
                       ? `Arquivo selecionado: ${formData.documento_art_arquivo.name}`
-                      : 'Anexe o comprovante de registro ou ART modelo de múltipla atuação.'}
+                      : 'Anexe o comprovante de registro no conselho de classe ou credencial pericial equivalente.'}
                   </p>
                 </div>
               </div>

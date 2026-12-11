@@ -846,22 +846,24 @@ export default function AdminConsolePage() {
     }
   }
 
-  // Edição inline de validade ART (Item 2)
+  // Edição inline de validade da credencial pericial (Item 2)
   const handleSalvarValidadeArt = async (peritoId: string) => {
     if (isReadOnly) return
     if (!novaValidadeArtInput) {
-      alert('Informe uma data de validade para a ART.')
+      alert('Informe uma data de validade para a credencial pericial.')
       return
     }
     setSalvandoArt(true)
     try {
       await atualizarValidadeArtPerito(peritoId, novaValidadeArtInput)
-      mostrarMensagem('Validade da ART atualizada com sucesso e registrada na trilha!')
+      mostrarMensagem(
+        'Validade da credencial pericial atualizada com sucesso e registrada na trilha!',
+      )
       setEditandoArtId(null)
       setNovaValidadeArtInput('')
       carregarTodosDados()
     } catch (err: any) {
-      alert('Erro ao atualizar validade da ART: ' + err.message)
+      alert('Erro ao atualizar validade da credencial pericial: ' + err.message)
     } finally {
       setSalvandoArt(false)
     }
@@ -3533,8 +3535,9 @@ export default function AdminConsolePage() {
                   Governança da Rede Pericial & Conselhos Profissionais
                 </h2>
                 <p className="text-xs text-[#93A3B5]">
-                  Fila de aprovação de credenciamentos com ART/RRT, rede ativa por conselho/UF e
-                  pipeline de recrutamento de leads.
+                  Fila de aprovação de credenciamentos com vínculo de responsabilidade técnica
+                  (quando designado), rede ativa por conselho/UF e pipeline de recrutamento de
+                  leads.
                 </p>
               </div>
 
@@ -3607,27 +3610,31 @@ export default function AdminConsolePage() {
                         <div className="p-3 rounded-xl bg-[#EF4444]/15 border border-[#EF4444]/40 text-xs text-[#EF4444] space-y-1">
                           <strong className="font-bold flex items-center gap-1.5">
                             <AlertTriangle className="w-4 h-4" />
-                            Perito Suspenso — ART Vencida ou Decisão de Auditoria
+                            Perito Suspenso — Credencial Vencida ou Decisão de Auditoria
                           </strong>
                           <p className="text-[11px] text-[#F4F7FA]/90">
                             Motivo:{' '}
                             {per.motivo_suspensao ||
-                              'Validade da ART expirada no sistema automático.'}
+                              'Validade da credencial pericial expirada no sistema automático.'}
                           </p>
                         </div>
                       )}
 
                       <div className="p-3 rounded-xl bg-[#0A0E12] border border-[rgba(244,247,250,0.06)] grid grid-cols-1 sm:grid-cols-3 gap-3 text-[11px]">
                         <div>
-                          <span className="text-[#93A3B5] block">ART / RRT Vinculada:</span>
+                          <span className="text-[#93A3B5] block">
+                            Vínculo de Responsabilidade Técnica:
+                          </span>
                           <strong className="text-[#D9B36C] font-mono">
-                            {per.numero_art_rrt || 'Não informada'}
+                            {per.numero_art_rrt || 'Quando designado'}
                           </strong>
                         </div>
 
                         {/* Validade da ART com badge de alerta e edição inline */}
                         <div>
-                          <span className="text-[#93A3B5] block mb-1">Validade da ART:</span>
+                          <span className="text-[#93A3B5] block mb-1">
+                            Validade da credencial pericial:
+                          </span>
                           {editandoArtId === per.id ? (
                             <div className="flex items-center gap-2">
                               <input
@@ -3663,7 +3670,7 @@ export default function AdminConsolePage() {
                                   : 'Não cadastrada'}
                               </span>
 
-                              {/* Badges de alerta de ART */}
+                              {/* Badges de alerta de validade */}
                               {(() => {
                                 if (!per.validade_art) return null
                                 const hoje = new Date()
@@ -4624,7 +4631,7 @@ export default function AdminConsolePage() {
                 <form onSubmit={handleExecutarReativacaoPerito} className="space-y-4 text-xs">
                   <div>
                     <label className="block text-[#93A3B5] font-semibold mb-1">
-                      Nova Data de Validade da ART
+                      Nova Data de Validade da Credencial Pericial
                     </label>
                     <input
                       type="date"
@@ -4647,7 +4654,7 @@ export default function AdminConsolePage() {
                       rows={3}
                       required
                       minLength={5}
-                      placeholder="Descreva a comprovação da renovação da ART pericial, certidão de regularidade do conselho..."
+                      placeholder="Descreva a comprovação da renovação da credencial pericial, certidão de regularidade do conselho..."
                       value={modalReativarPerito.motivo}
                       onChange={(e) =>
                         setModalReativarPerito({

@@ -177,12 +177,10 @@ export const RevisorPericialWidget: React.FC<RevisorPericialWidgetProps> = ({
             </strong>
             A inteligência artificial atua exclusivamente como ferramenta de triagem prévia
             (pré-laudo) para mapeamento de fragilidades e cálculo de incerteza. Apenas o{' '}
-            <strong className="text-[#12B886]">
-              Laudo Pericial formal com ART (CREA) ou RRT (CAU)
-            </strong>{' '}
-            assinado por perito técnico credenciado é o documento com responsabilidade técnica e
-            aceitação perante o SBCE (Lei 15.042/2024), CVM (Resolução 244/2026) e auditorias
-            contábeis NBC TO 3000 / ISAE 3000.
+            <strong className="text-[#12B886]">Laudo Pericial formal</strong> emitido pelo Orbis
+            Protocol e validado/confirmado pelo processo pericial é o documento com aceitação
+            perante o SBCE (Lei 15.042/2024), CVM (Resolução 244/2026) e auditorias contábeis NBC TO
+            3000 / ISAE 3000.
           </div>
         </div>
 
@@ -275,7 +273,7 @@ export const RevisorPericialWidget: React.FC<RevisorPericialWidgetProps> = ({
             </div>
 
             <span className="text-[11px] font-mono text-amber-800 dark:text-[#D9B36C] bg-white dark:bg-[#0A0E12] px-3 py-1.5 rounded-lg border border-slate-200 dark:border-[rgba(244,247,250,0.1)] shrink-0 shadow-sm">
-              Desbloqueio com ART
+              Desbloqueio no laudo formal
             </span>
           </div>
         )}
@@ -290,7 +288,7 @@ export const RevisorPericialWidget: React.FC<RevisorPericialWidgetProps> = ({
               {infoPlano.titulo}
             </div>
             <p className="text-xs text-slate-600 dark:text-[#93A3B5]">
-              Emita o laudo técnico definitivo assinado com ART e asseguração conforme NBC TO 3000.
+              Emita o laudo técnico definitivo com asseguração conforme NBC TO 3000.
             </p>
           </div>
 

@@ -337,7 +337,7 @@ export function GestaoPendenciasRespondentes({
                 <p>Nenhuma pendência atribuída a este lote.</p>
                 <p className="text-[11px] text-slate-400">
                   Adicione pendências para que o fiscal de pátio, desmonte ou escritório preencham
-                  evidências específicas (NF do destinador, peso, ART, etc.).
+                  evidências específicas (NF do destinador, peso, responsabilidade técnica, etc.).
                 </p>
               </div>
             ) : (
@@ -562,13 +562,13 @@ export function GestaoPendenciasRespondentes({
                     onClick={() =>
                       preencherSugestao(
                         'art_responsavel_tecnico',
-                        'ART do Responsável Técnico pelo Desmonte e Descontaminação',
-                        'Engenheiro Mecânico / CREA',
+                        'Registro de Responsabilidade Técnica do Desmonte e Descontaminação (quando designada)',
+                        'Profissional Habilitado / Conselho de Classe',
                       )
                     }
                     className="px-2 py-1 rounded-lg text-[10px] bg-slate-100 dark:bg-[#111827] text-slate-700 dark:text-slate-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 hover:text-emerald-700 transition-colors"
                   >
-                    📐 ART Técnico
+                    📐 Resp. Técnica
                   </button>
                   <button
                     type="button"
