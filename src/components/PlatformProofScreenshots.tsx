@@ -168,13 +168,13 @@ export const PlatformProofScreenshots: React.FC<PlatformProofScreenshotsProps> =
                 <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
                   Cada emissão documental emitida no Orbis Protocol é ancorada em dados fiscais
                   reais da SEFAZ e protegida por hash SHA-256 canônico, com laudo assinado por
-                  perito habilitado (com ART/RRT).
+                  perito habilitado.
                 </p>
 
                 <div className="p-4 rounded-2xl bg-white dark:bg-[#0E1A2E] border border-slate-200 dark:border-slate-800 space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
                   <div className="font-bold text-slate-900 dark:text-[#F8FAFC] flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-emerald-600 dark:bg-[#059669]" />
-                    Atestado Orbis (com ART/RRT)
+                    Atestado Orbis
                   </div>
                   <p>
                     Documento técnico auditável pronto para envio a órgãos ambientais, bancos
@@ -433,10 +433,8 @@ export const PlatformProofScreenshots: React.FC<PlatformProofScreenshotsProps> =
                           <span className="font-mono text-[#D9B36C]">19.598.964/0001-01</span>
                         </div>
                         <div>
-                          <span className="text-[#94A3B8] block mb-1">
-                            Responsável Técnico / ART:
-                          </span>
-                          <span className="font-mono text-[#F8FAFC]">CREA-PR 88.412-D</span>
+                          <span className="text-[#94A3B8] block mb-1">Empresa Validadora:</span>
+                          <span className="font-mono text-[#F8FAFC]">ORBIS PROTOCOL</span>
                         </div>
                       </div>
 

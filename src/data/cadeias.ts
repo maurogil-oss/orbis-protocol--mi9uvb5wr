@@ -229,6 +229,6 @@ export const CADEIAS_PRODUTIVAS: CadeiaProdutiva[] = [
       'Logística reversa de embalagens',
       'Score ESG simplificado',
     ],
-    tipoLaudo: 'Atestado de Conformidade Orbis (com ART/RRT)',
+    tipoLaudo: 'Atestado de Conformidade Orbis',
   },
 ]

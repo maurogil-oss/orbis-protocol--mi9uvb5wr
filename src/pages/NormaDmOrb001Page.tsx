@@ -656,8 +656,8 @@ export default function NormaDmOrb001Page() {
                 </h3>
                 <p leading-relaxed>
                   O parâmetro de vida útil restante é calibrado em <strong>L_i = 1,0</strong> para
-                  reúso funcional imediato atestado pelo responsável técnico com ART/RRT. É vedada
-                  elevação acima de 1,0 sem estudo VVB.
+                  reúso funcional imediato atestado pelo responsável técnico do Centro de Desmonte.
+                  É vedada elevação acima de 1,0 sem estudo VVB.
                 </p>
               </div>
             </div>
@@ -796,18 +796,16 @@ export default function NormaDmOrb001Page() {
               <span>Seção 9 • Governança e Delimitação Institucional</span>
             </div>
             <h2 className="font-heading font-extrabold text-2xl text-slate-900 dark:text-[#F4F7FA]">
-              §9. Não Somos Certificadora: Atestado de Conformidade Orbis (com ART/RRT) ≠
-              Verificação ISO 14064-3
+              §9. Não Somos Certificadora: Atestado de Conformidade Orbis ≠ Verificação ISO 14064-3
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-600 dark:text-[#93A3B5]">
               <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#0A1628] border border-slate-200 dark:border-slate-800 space-y-1.5">
                 <span className="font-mono font-bold text-emerald-600 dark:text-[#12B886] block">
-                  Atestado de Conformidade Orbis (com ART/RRT)
+                  Atestado de Conformidade Orbis
                 </span>
                 <p>
-                  Instrumento técnico-pericial assinado por perito legalmente habilitado
-                  (CREA/CAU/CFT), atestando a exatidão da contabilidade física e idoneidade
-                  documental.
+                  Instrumento técnico-pericial assinado por perito legalmente habilitado, atestando
+                  a exatidão da contabilidade física e idoneidade documental.
                 </p>
               </div>
               <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#0A1628] border border-slate-200 dark:border-slate-800 space-y-1.5">

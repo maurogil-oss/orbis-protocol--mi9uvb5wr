@@ -292,8 +292,7 @@ export default function Index() {
               </h2>
               <p className="text-sm sm:text-base text-slate-600 dark:text-[#94A3B8] leading-relaxed">
                 Inicie o diagnóstico em 4 etapas, teste com nossos modelos fiscais pré-carregados e
-                visualize sua qualificação ambiental, tributária e emissão do Atestado Orbis (com
-                ART/RRT).
+                visualize sua qualificação ambiental, tributária e o Atestado Orbis do seu CNPJ.
               </p>
             </div>
 

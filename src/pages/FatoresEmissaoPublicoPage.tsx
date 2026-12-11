@@ -250,7 +250,7 @@ export default function FatoresEmissaoPublicoPage() {
                   Instrumento Pericial
                 </span>
                 <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-[#F8FAFC] block mt-1">
-                  Atestado Orbis (com ART/RRT)
+                  Atestado Orbis
                 </span>
               </div>
             </div>
@@ -545,13 +545,12 @@ export default function FatoresEmissaoPublicoPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-600 dark:text-[#94A3B8] leading-relaxed">
             <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#0A1628] border border-slate-200 dark:border-slate-800 space-y-2">
               <span className="font-mono font-bold text-slate-900 dark:text-[#F8FAFC] block uppercase">
-                Atestado de Conformidade Orbis (com ART/RRT)
+                Atestado de Conformidade Orbis
               </span>
               <p>
-                Instrumento técnico-pericial subscrito por engenheiro ou perito legalmente
-                habilitado junto ao respectivo Conselho Profissional (CREA/CAU/CFT), com emissão de
-                Anotação de Responsabilidade Técnica (ART/RRT). Atesta a idoneidade documental do
-                lote, a pesagem física e a conformidade metodológica com a Diretriz DM-ORB-001.
+                Instrumento técnico-pericial subscrito por perito legalmente habilitado. Atesta a
+                idoneidade documental do lote, a pesagem física e a conformidade metodológica com a
+                Diretriz DM-ORB-001.
               </p>
             </div>
 

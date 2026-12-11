@@ -1191,8 +1191,8 @@ export default function ModoDemonstracaoOrientadaPage() {
                           Laudo Pericial de Descarbonização (Dossier dMRV)
                         </h3>
                         <p className="text-xs text-[#93A3B5] max-w-xl">
-                          Inventário completo com memória de cálculo, fatores MCTI/IPCC, registro de
-                          ART e hash canônico para comprovação no SBCE e órgãos estaduais.
+                          Inventário completo com memória de cálculo, fatores MCTI/IPCC e hash
+                          canônico para comprovação no SBCE e órgãos estaduais.
                         </p>
                       </div>
 
@@ -1347,7 +1347,7 @@ export default function ModoDemonstracaoOrientadaPage() {
                     <div className="space-y-1">
                       <div className="font-bold text-[#F4F7FA]">Apoio Especializado</div>
                       <p className="text-[11px] leading-relaxed">
-                        Rede de peritos credenciados (CREA/CRC/CRQ) para laudos assinados com ART.
+                        Rede de peritos credenciados para laudos com chancela pericial.
                       </p>
                     </div>
                   </div>

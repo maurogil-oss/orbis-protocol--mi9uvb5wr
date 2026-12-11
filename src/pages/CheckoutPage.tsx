@@ -558,7 +558,7 @@ export default function CheckoutPage() {
                       <div className="flex items-center justify-between mb-2">
                         <span className="text-[10px] font-mono text-[#D9B36C] uppercase font-bold">
                           {key === 'diagnostico' && 'Essencial • Entrada'}
-                          {key === 'laudo_pericial' && 'MOVER • Perícia com ART'}
+                          {key === 'laudo_pericial' && 'MOVER • Perícia técnica'}
                           {key === 'assinatura_bureau' && 'Corporativo • Bureau ACP'}
                         </span>
                         {isSelected && <CheckCircle2 className="w-4 h-4 text-[#12B886]" />}

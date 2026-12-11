@@ -238,11 +238,10 @@ export default function ProtocoloIndexPage() {
                   Compromisso com o rigor pericial e legal:
                 </strong>
                 <span>
-                  O Orbis Protocol emite o{' '}
-                  <strong>Atestado de Conformidade Orbis (com ART/RRT)</strong> acoplada por perito
-                  técnico legalmente habilitado. Não vendemos nem prometemos certificações
-                  fantasiosas. A chancela pericial assegura defesa formal perante auditorias
-                  fiscais, bancos e compradores da cadeia de suprimentos.
+                  O Orbis Protocol emite o <strong>Atestado de Conformidade Orbis</strong> emitido
+                  por perito técnico legalmente habilitado. Não vendemos nem prometemos
+                  certificações fantasiosas. A chancela pericial assegura defesa formal perante
+                  auditorias fiscais, bancos e compradores da cadeia de suprimentos.
                 </span>
               </div>
             </div>

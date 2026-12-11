@@ -30,7 +30,7 @@ const ETAPAS = [
     numero: '03',
     titulo: 'Documento verificável com hash público',
     descricao:
-      'Emissão do Atestado de Conformidade Orbis com ART/RRT vinculada, chave SHA-256 canônica e QR Code pronto para fiscalização, contabilidade e bancos.',
+      'Emissão do Atestado de Conformidade Orbis com chave SHA-256 canônica e QR Code pronto para fiscalização, contabilidade e bancos.',
     icone: FileCheck2,
     badge: 'Passo 3 · Verificação pública',
     destaque: false,

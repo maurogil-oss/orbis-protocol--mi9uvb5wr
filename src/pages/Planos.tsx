@@ -94,19 +94,18 @@ export default function Planos() {
       id: 'mover',
       servicoId: 'laudo_pericial',
       nome: catalogo['laudo_pericial']?.nome || 'Plano MOVER & Centros de Desmonte',
-      servicoTitulo: 'Laudo Pericial com ART / RRT',
+      servicoTitulo: 'Laudo Pericial (MOVER)',
       indicacao: 'Exclusivo Segmento Automotivo & Centros de Desmonte DETRAN',
       valorFaixa: 'Por faixa de porte (CNPJ)',
       faixaDetalhe: 'Proposta técnica sob medida após o diagnóstico gratuito',
       periodo: 'por laudo validado',
-      chamariz:
-        'Pegada contínua ilimitada + Laudo pericial com chancela de perito habilitado (ART/RRT).',
+      chamariz: 'Pegada contínua ilimitada + Laudo pericial com chancela de perito habilitado.',
       descricao:
         catalogo['laudo_pericial']?.descricao ||
-        'Laudo Pericial com ART — chancela de perito habilitado, DPP automotivo e pegada contínua ilimitada.',
+        'Laudo Pericial (MOVER) — chancela de perito habilitado, DPP automotivo e pegada contínua ilimitada.',
       destaques: [
         'Tudo do plano Essencial incluído com ingestão ilimitada',
-        'Chancela de perito habilitado com Anotação de Responsabilidade Técnica (ART)',
+        'Chancela de perito habilitado no dossiê e no laudo pericial',
         'Laudo pericial emitido sob a norma NBC TO 3000 do CFC',
         'Dossiê preparatório para créditos do Programa MOVER (Lei 14.902/2024)',
         'Passaporte Digital de Produto (DPP) para peças e lotes reaproveitados',
@@ -322,7 +321,7 @@ export default function Planos() {
                   </li>
                   <li className="flex items-center gap-1.5 text-[#12B886]">
                     <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                    <span>Laudo pericial probatório (hash, ART/RRT, DPP)</span>
+                    <span>Laudo pericial probatório (hash, chancela, DPP)</span>
                   </li>
                   <li className="flex items-center gap-1.5 text-[#D9B36C]">
                     <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />

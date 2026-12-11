@@ -65,7 +65,7 @@ export default function FatoresComparativoDemoPage() {
       razaoDivergencia:
         'Fallback global conservador: o Orbis adota a média mundial ponderada de produção virgem como baseline de emissão evitada quando uma peça é reciclada/reutilizada, garantindo que o lastro seja aceito por qualquer auditor internacional.',
       tratamentoAuditoria:
-        'Hierarquia metodológica §7 DM-ORB-001 v1.1: O valor 2,18 é o default conservador citável. Pode ser substituído pela intensidade específica do produtor nacional mediante apresentação de EPD/LCI de usina acompanhado de ART/RRT e rastreabilidade documental.',
+        'Hierarquia metodológica §7 DM-ORB-001 v1.1: O valor 2,18 é o default conservador citável. Pode ser substituído pela intensidade específica do produtor nacional mediante apresentação de EPD/LCI de usina e rastreabilidade documental.',
     },
     {
       material: 'Alumínio Primário Automotivo',
@@ -249,7 +249,7 @@ export default function FatoresComparativoDemoPage() {
             <span>•</span>
             <span className="flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-[#12B886]" />
-              <span>Substituível por EPD/LCI de Fábrica com ART</span>
+              <span>Substituível por EPD/LCI de Fábrica Auditada</span>
             </span>
           </div>
         </div>
@@ -307,14 +307,14 @@ export default function FatoresComparativoDemoPage() {
 
                 <div className="p-3.5 rounded-xl bg-[#0D1217] border border-[#D9B36C]/30 space-y-1">
                   <div className="font-bold text-[#D9B36C]">
-                    Nível 2 • Substituição por EPD / LCI com ART
+                    Nível 2 • Substituição por EPD / LCI Auditada
                   </div>
                   <p className="text-xs text-[#93A3B5]">
                     A intensidade específica do produtor nacional (ex.: aço Gerdau a ~0,85 tCO₂e/t
                     via rota EAF, ou alumínio Hydro a ~10,00 tCO₂e/t via matriz hidrelétrica) é{' '}
                     <strong className="text-[#F4F7FA]">plenamente aceita e incentivada</strong>,
                     desde que acompanhada de Declaração Ambiental de Produto (EPD) auditada por
-                    terceira parte ou inventário de ciclo de vida (LCI) com ART/RRT vinculada ao
+                    terceira parte ou inventário de ciclo de vida (LCI) verificado e vinculado ao
                     lote.
                   </p>
                 </div>

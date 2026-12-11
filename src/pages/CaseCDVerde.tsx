@@ -70,8 +70,8 @@ export default function CaseCDVerde() {
             <p className="text-sm sm:text-base text-[#93A3B5] leading-relaxed mb-8">
               O projeto CDVerde conecta Centros de Desmontagem Veicular (CDVs credenciados),
               seguradoras, frotistas e montadoras ao ecossistema do Orbis Protocol, transformando a
-              sucata automotiva em ativos rastreados, peças com Atestado de Conformidade Orbis (com
-              ART/RRT) e benefícios de descarbonização.
+              sucata automotiva em ativos rastreados, peças com Atestado de Conformidade Orbis e
+              benefícios de descarbonização.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center gap-3 flex-wrap">

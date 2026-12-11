@@ -135,22 +135,22 @@ export const TRILHAS_DATA: Record<string, Trilha> = {
   },
   'peritos-tecnicos': {
     slug: 'peritos-tecnicos',
-    lei: 'NBC TO 3000 & ART TÉCNICA',
+    lei: 'NBC TO 3000',
     titulo: 'Peritos Técnicos & Auditores Habilitados',
     subtitulo:
-      'Credenciamento para profissionais habilitados (CREA, CRC, OAB) com chancela pericial e ART/RRT acoplada — laudos com responsável técnico identificável e hash verificável.',
+      'Credenciamento para profissionais habilitados (CREA, CRC, OAB) com chancela pericial — laudos com responsável técnico identificável e hash verificável.',
     descricao:
-      'Trilha voltada a peritos contábeis, engenheiros avaliadores e auditores independentes que desejam atuar no ecossistema Orbis Protocol emitindo laudos técnicos dMRV com ART acoplada e remuneração profissional por perícia.',
+      'Trilha voltada a peritos contábeis, engenheiros avaliadores e auditores independentes que desejam atuar no ecossistema Orbis Protocol emitindo laudos técnicos dMRV com remuneração profissional por perícia.',
     publico: 'Engenheiros CREA, Contadores/Auditores CRC, Advogados OAB e Peritos Judiciais.',
     destaques: [
       'Emissão de laudos periciais auditados vs não-auditados',
-      'Anotação de Responsabilidade Técnica (ART/RRT) acoplada',
+      'Perícia técnica com responsável identificável e hash verificável',
       'Remuneração por perícia e competência validada no protocolo',
       'Acesso exclusivo ao Console do Auditor',
     ],
     objetivos: [
       'Dominar o padrão de laudo técnico probatório adotado pelo Orbis Protocol',
-      'Conectar sua ART/RRT aos atestados digitais emitidos pela plataforma',
+      'Vincular sua perícia aos atestados digitais emitidos pela plataforma',
       'Utilizar o Console do Auditor para validar diagnósticos submetidos por clientes',
       'Credenciar seu registro de conselho no banco nacional de peritos dMRV',
     ],
@@ -173,7 +173,7 @@ export const TRILHAS_DATA: Record<string, Trilha> = {
       },
       {
         numero: 'Módulo 03',
-        titulo: 'Emissão de Laudos & Acoplamento da ART/RRT',
+        titulo: 'Emissão de Laudos & Assinatura Pericial',
         duracao: '60 min',
         conteudo:
           'Assinatura digital padrão ICP-Brasil, geração do selo criptográfico e protocolo formal de entrega pericial para instrução de processos administrativos e judiciais.',

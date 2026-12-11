@@ -350,9 +350,9 @@ export default function LaudoIntegridadeDemoPage() {
                 <p>
                   <strong>Nomenclatura Oficial:</strong> Toda a documentação gerada pelo Orbis
                   Protocol opera sob a nomenclatura formal de{' '}
-                  <em>Atestado de Conformidade Orbis (com ART/RRT)</em>, não constituindo chancela
-                  estatal nem substituto de auditoria externa de terceira parte independente sem o
-                  devido processo de validação por VVB acreditado.
+                  <em>Atestado de Conformidade Orbis</em>, não constituindo chancela estatal nem
+                  substituto de auditoria externa de terceira parte independente sem o devido
+                  processo de validação por VVB acreditado.
                 </p>
               </CardContent>
             </Card>

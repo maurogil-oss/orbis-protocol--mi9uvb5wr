@@ -176,7 +176,7 @@ export default function ProtocoloDetailPage() {
               {protocolo.tipoLaudo}
             </div>
             <p className="text-xs text-[#93A3B5] leading-relaxed">
-              Peça pericial acoplada com ART/RRT de perito e hash imutável SHA-256.
+              Peça pericial acoplada com chancela de perito e hash imutável SHA-256.
             </p>
           </div>
         </div>

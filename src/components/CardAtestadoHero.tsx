@@ -106,7 +106,7 @@ export function CardAtestadoHero({ className = '' }: CardAtestadoHeroProps) {
         <div className="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
           <div className="flex items-center gap-2 text-xs font-medium text-emerald-700 dark:text-emerald-400">
             <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
-            <span>Assinado por perito credenciado · ART vinculada</span>
+            <span>Assinado por perito credenciado · hash verificável</span>
           </div>
 
           <div className="font-mono text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 bg-slate-50 dark:bg-[#0A1628] px-3 py-1.5 rounded-lg border border-slate-200/80 dark:border-slate-800 break-all select-all">

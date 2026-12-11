@@ -26,7 +26,7 @@ const FAQS_CREDITO_CARBONO: FaqItem[] = [
   {
     pergunta: 'Esse documento vale como crédito de carbono?',
     resposta:
-      'Não. O documento gerado pela Orbis é uma prova documental da economia circular e compõe o Atestado de Conformidade Orbis (com ART/RRT), curto Atestado Orbis. Ele comprova o dado primário de massa e a eco-eficiência calculada com base na rastreabilidade fiscal (NF-e/SPED) e em fatores de inventário reconhecidos. Ele não é um crédito transacionável em bolsas voluntárias nem ativo financeiro do SBCE.',
+      'Não. O documento gerado pela Orbis é uma prova documental da economia circular e compõe o Atestado de Conformidade Orbis (o Atestado Orbis). Ele comprova o dado primário de massa e a eco-eficiência calculada com base na rastreabilidade fiscal (NF-e/SPED) e em fatores de inventário reconhecidos. Ele não é um crédito transacionável em bolsas voluntárias nem ativo financeiro do SBCE.',
   },
   {
     pergunta: 'Posso vender o carbono evitado do meu lote?',
@@ -126,7 +126,7 @@ export default function PosicaoCreditoCarbonoPage() {
             reaproveitamento circular segundo a metodologia DM-ORB-001. A formalização probatória
             ocorre exclusivamente por meio do{' '}
             <strong className="text-slate-900 dark:text-white">
-              Atestado de Conformidade Orbis (com ART/RRT)
+              Atestado de Conformidade Orbis
             </strong>
             , curto <strong className="text-slate-900 dark:text-white">Atestado Orbis</strong>,
             emitido por perito técnico credenciado.
@@ -214,8 +214,8 @@ export default function PosicaoCreditoCarbonoPage() {
                 </li>
                 <li>
                   <strong>Prova documental primária:</strong> sustentada em notas fiscais
-                  eletrônicas, laudo pericial com ART/RRT e rastreabilidade criptográfica de cadeia
-                  de custódia.
+                  eletrônicas, laudo pericial assinado e rastreabilidade criptográfica de cadeia de
+                  custódia.
                 </li>
               </ul>
             </div>
@@ -268,8 +268,8 @@ export default function PosicaoCreditoCarbonoPage() {
                 Quando o objetivo corporativo é comprovar redução de emissões no relatório anual
                 ESG, atender metas do Programa MOVER, demonstrar eco-eficiência perante clientes
                 corporativos ou instruir auditorias da CVM 193 / IFRS S2. Nesses casos, o Atestado
-                Orbis com ART/RRT e o Dossiê de Escopo 3 foram desenhados para atender ao GHG
-                Protocol sem custos desnecessários de certificadoras externas.
+                Orbis e o Dossiê de Escopo 3 foram desenhados para atender ao GHG Protocol sem
+                custos desnecessários de certificadoras externas.
               </p>
             </div>
 

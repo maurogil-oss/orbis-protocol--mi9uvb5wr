@@ -1284,7 +1284,7 @@ export const PROTOCOLOS_SETORIAIS: Record<string, ProtocoloSetorial> = {
         documentos: [
           'Passaporte Digital de Peça (DPP) gerado no padrão Orbis dMRV com QR Code',
           'NF-e de saída da peça reutilizada com destaque do número do selo DPP',
-          'ART/RRT do Responsável Técnico do CDV (Engenheiro Mecânico CREA)',
+          'Responsável técnico do CDV registrado na plataforma (Engenheiro Mecânico CREA)',
         ],
       },
     ],
@@ -1972,7 +1972,7 @@ export const PROTOCOLOS_SETORIAIS: Record<string, ProtocoloSetorial> = {
       'Taxa de reciclagem de papelão e embalagens pós-venda',
       'Score ESG simplificado para obtenção de taxas bancárias especiais',
     ],
-    tipoLaudo: 'Atestado de Conformidade Orbis (com ART/RRT)',
+    tipoLaudo: 'Atestado de Conformidade Orbis',
     enquadramentoLegal: [
       {
         norma: 'Lei Complementar nº 214/2025',

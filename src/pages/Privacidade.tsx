@@ -73,8 +73,7 @@ export default function Privacidade() {
               documental digital (dMRV) voltada à economia circular e descarbonização de cadeias de
               suprimentos. Tratamos dados estritamente para finalidades legítimas de prova
               documental, auditoria de notas fiscais, verificação pericial e emissão de Atestados de
-              Conformidade Orbis (com ART/RRT). Não comercializamos nem cedemos bases de dados a
-              terceiros.
+              Conformidade Orbis. Não comercializamos nem cedemos bases de dados a terceiros.
             </p>
           </div>
 
@@ -137,8 +136,7 @@ export default function Privacidade() {
                   Dados do Perito Credenciado:
                 </strong>{' '}
                 Nome completo, CPF (para emissão e validação pericial), registro em órgão de classe
-                profissional (CREA, CRC, OAB, etc.), número de ART/RRT e declarações técnicas
-                vinculadas.
+                profissional e declarações técnicas vinculadas.
               </li>
               <li>
                 <strong className="text-slate-800 dark:text-[#F4F7FA]">

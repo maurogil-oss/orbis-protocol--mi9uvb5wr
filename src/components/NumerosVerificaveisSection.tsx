@@ -26,7 +26,7 @@ export interface NumerosVerificaveisSectionProps {
  * - 152 painéis
  * - 4.077 kgCO₂e brutos
  * - 1.223 kgCO₂e evitado com etiqueta "evitado preliminar"
- * - Atestado Orbis (com ART/RRT)
+ * - Atestado Orbis
  * - Proibição de "Certificado", "Certificação" e "Selo Oficial"
  * - Acessibilidade: alvos >= 44px, contraste >= 4.5:1
  */
@@ -169,7 +169,7 @@ export function NumerosVerificaveisSection({
               </div>
               <div>
                 <div className="text-2xl sm:text-3xl font-extrabold font-heading text-slate-900 dark:text-[#F8FAFC]">
-                  Com ART/RRT
+                  Emitido
                 </div>
                 <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-400">
                   Atestado de Conformidade Orbis

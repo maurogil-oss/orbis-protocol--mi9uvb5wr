@@ -33,10 +33,10 @@ export const PRODUTOS_REAIS_FALLBACK: Record<
       'Primeiro resultado prévio validado por CNPJ com Hash de integridade criptográfica dMRV e Atestado Orbis.',
   },
   laudo_pericial: {
-    nome: 'Laudo Pericial com ART (MOVER)',
+    nome: 'Laudo Pericial (MOVER)',
     tipo: 'avulso',
     descricao:
-      'Chancela de perito habilitado com ART/RRT acoplada, laudo NBC TO 3000 do CFC e dossiê para créditos MOVER.',
+      'Chancela de perito habilitado, laudo NBC TO 3000 do CFC e dossiê para créditos MOVER.',
   },
   assinatura_bureau: {
     nome: 'Bureau ACP (Corporativo)',

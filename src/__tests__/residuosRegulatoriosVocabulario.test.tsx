@@ -4,20 +4,24 @@ import React from 'react'
 import { MemoryRouter } from 'react-router-dom'
 import { TRILHAS_DATA } from '@/data/trilhas'
 import { LINHAS_CREDITO_VERDE } from '@/services/greenCapitalEngine'
+import { PRODUTOS_REAIS_FALLBACK } from '@/services/catalogoServicosService'
 import { RevisorPericialWidget } from '@/components/RevisorPericialWidget'
 import Layout from '@/components/Layout'
+import { PERFIS_ABAS } from '@/components/SecaoPerfilAbas'
 
 describe('Conformidade Regulatória Orbis Protocol (Resíduos Regulatórios & Vocabulário Oficial)', () => {
   it('(1) src/data/trilhas.ts atualiza texto pericial sem CONPEJ e sem promessa de fé pública', () => {
     const trilha = TRILHAS_DATA['peritos-tecnicos']
     expect(trilha).toBeDefined()
     expect(trilha.subtitulo).toBe(
-      'Credenciamento para profissionais habilitados (CREA, CRC, OAB) com chancela pericial e ART/RRT acoplada — laudos com responsável técnico identificável e hash verificável.',
+      'Credenciamento para profissionais habilitados (CREA, CRC, OAB) com chancela pericial — laudos com responsável técnico identificável e hash verificável.',
     )
     expect(trilha.subtitulo).not.toContain('CONPEJ')
     expect(trilha.subtitulo).not.toContain('fé pública')
     expect(trilha.subtitulo).not.toContain('Certificado')
     expect(trilha.subtitulo).not.toContain('Certificação')
+    // Portão P0: sem menção a ART/RRT em texto público
+    expect(trilha.subtitulo).not.toMatch(/ART|RRT/)
   })
 
   it('(2) Tabelas CDV usam "CÓDIGO DPP" / "Código DPP / SKU" sem menção a "Selo DPP Oficial"', () => {
@@ -76,14 +80,49 @@ describe('Conformidade Regulatória Orbis Protocol (Resíduos Regulatórios & Vo
     expect(screen.queryByText(/possui fé pública e validade jurídica/i)).toBeNull()
   })
 
-  it('Bônus (5) src/services/greenCapitalEngine.ts define evidencia do Sicredi com ART/RRT acoplada sem fé pública', () => {
+  it('Bônus (5) src/services/greenCapitalEngine.ts define evidencia do Sicredi sem fé pública e sem ART/RRT', () => {
     const sicrediAgro = LINHAS_CREDITO_VERDE.find((l) => l.id === 'sicredi_agro_associados')
     expect(sicrediAgro).toBeDefined()
     expect(sicrediAgro?.evidenciasQueOrbisAtende).toContain(
-      'Laudo técnico padronizado com ART/RRT acoplada',
+      'Laudo técnico padronizado com responsável técnico identificável',
     )
     expect(sicrediAgro?.evidenciasQueOrbisAtende).not.toContain(
       'Laudo técnico padronizado com fé pública pericial',
     )
+    expect(sicrediAgro?.evidenciasQueOrbisAtende.join(' ')).not.toMatch(/ART|RRT/)
+  })
+
+  it('Bônus (6b) Catálogo de serviços e perfis da home sem menção a ART/RRT ("Laudo Pericial" sem ART)', () => {
+    // Portão P0: fallback de catálogo não cita "Laudo Pericial com ART"
+    const catalogoTexto = JSON.stringify(PRODUTOS_REAIS_FALLBACK)
+    expect(catalogoTexto).not.toMatch(/ART|RRT/)
+    expect(catalogoTexto).not.toContain('Laudo Pericial com ART')
+
+    // Abas de perfil da home (inclui descrições, destaques e benefícios)
+    const perfisTexto = JSON.stringify(PERFIS_ABAS)
+    expect(perfisTexto).not.toMatch(/ART|RRT/)
+
+    // Nenhuma evidência de linha de crédito cita ART/RRT
+    const todasEvidencias = LINHAS_CREDITO_VERDE.flatMap((l) => l.evidenciasQueOrbisAtende)
+    expect(todasEvidencias.join(' ')).not.toMatch(/ART|RRT/)
+  })
+
+  it('Bônus (6) Trilhas, cadeias e protocolos setoriais públicos sem menção a ART/RRT', () => {
+    const todosLaudos: string[] = [
+      ...Object.values(TRILHAS_DATA).flatMap((t) => [
+        t.subtitulo ?? '',
+        t.descricao ?? '',
+        ...(t.destaques ?? []),
+        ...(t.objetivos ?? []),
+        ...(t.modulos ?? []).map((m) => `${m.titulo} ${m.conteudo}`),
+      ]),
+      ...Object.values(PROTOCOLOS_SETORIAIS).flatMap((p) => [
+        p.tipoLaudo ?? '',
+        ...(p.evidenciasCaptura ?? []).flatMap((e) => e.documentos),
+      ]),
+      ...CADEIAS_PRODUTIVAS.map((c) => c.tipoLaudo),
+    ]
+    const comMencao = todosLaudos.filter((t) => /ART|RRT/.test(t))
+    expect(comMencao).toEqual([])
   })
 })

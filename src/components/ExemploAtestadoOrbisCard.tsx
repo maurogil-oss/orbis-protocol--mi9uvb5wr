@@ -14,10 +14,10 @@ export interface ExemploAtestadoOrbisCardProps {
 }
 
 /**
- * Card com reprodução simplificada de um Atestado Orbis (com ART/RRT) montado a partir de NF-e.
+ * Card com reprodução simplificada de um Atestado Orbis montado a partir de NF-e.
  * Regras:
  * - Marcado VISIVELMENTE com os selos "Exemplo" e "Documento ilustrativo"
- * - Termo oficial: "Atestado Orbis (com ART/RRT)"
+ * - Termo oficial: "Atestado Orbis"
  * - PROIBIDO: "Certificado", "Certificação", "Selo Oficial"
  * - Sem dados reais de cliente sensíveis; referenciando a estrutura do lote VERTEC-IW29-2022
  * - Tipografia mínima >= 12px e contraste >= 4.5:1
@@ -56,7 +56,7 @@ export function ExemploAtestadoOrbisCard({ className = '' }: ExemploAtestadoOrbi
               Registro Documental Oficial
             </span>
             <h3 className="font-heading font-black text-xl sm:text-2xl text-slate-900 dark:text-[#F8FAFC] leading-snug">
-              Atestado Orbis (com ART/RRT)
+              Atestado Orbis
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
               Verificação pericial de descarbonização e conformidade de lastro baseada em NF-e
@@ -83,13 +83,13 @@ export function ExemploAtestadoOrbisCard({ className = '' }: ExemploAtestadoOrbi
 
           <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#0A1628] border border-slate-200 dark:border-slate-800">
             <span className="text-xs font-mono text-slate-500 dark:text-[#94A3B8] uppercase block mb-1">
-              Anotação de Responsabilidade
+              Perícia Técnica
             </span>
             <span className="font-mono font-bold text-sm text-emerald-700 dark:text-[#059669] block">
-              ART/RRT Validada
+              Laudo Validado
             </span>
             <span className="text-xs text-slate-600 dark:text-slate-300 mt-0.5 block">
-              Engenharia / Perícia técnica credenciada
+              Perícia técnica credenciada
             </span>
           </div>
         </div>

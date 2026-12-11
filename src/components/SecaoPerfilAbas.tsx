@@ -34,7 +34,7 @@ export const PERFIS_ABAS: PerfilTabInfo[] = [
     subtitulo: 'Indústrias, manufatura, frotas e geradores de emissões',
     tituloPainel: 'Diagnóstico e Gestão de Emissões por NF-e',
     descricao:
-      'Lemos cada nota fiscal de insumos e operações da sua empresa para apurar a intensidade real de carbono, enquadramento compulsório ao SBCE e geração do Atestado Orbis (com ART/RRT).',
+      'Lemos cada nota fiscal de insumos e operações da sua empresa para apurar a intensidade real de carbono, enquadramento compulsório ao SBCE e geração do Atestado Orbis.',
     destaque:
       'Substitui estimativas bancárias genéricas por apuração insumo a insumo com lastro na SEFAZ.',
     beneficios: [
@@ -53,7 +53,7 @@ export const PERFIS_ABAS: PerfilTabInfo[] = [
     tituloPainel: 'Conferência Criptográfica de Fornecedores',
     descricao:
       'Valide a autenticidade e o lastro pericial de cada atestado emitido pelos seus fornecedores. Rastreabilidade ponta a ponta sem risco de greenwashing para relatórios IFRS S1/S2.',
-    destaque: 'Conferência pública instantânea do hash SHA-256 e da ART/RRT vinculada ao lote.',
+    destaque: 'Conferência pública instantânea do hash SHA-256 canônico vinculado ao lote.',
     beneficios: [
       'Consulta pública de Atestados Orbis e Passaportes Digitais de Produto (DPP)',
       'Mitigação comprovada de emissões de Escopo 3 da cadeia de valor',
@@ -69,7 +69,7 @@ export const PERFIS_ABAS: PerfilTabInfo[] = [
     subtitulo: 'Engenheiros CREA, contadores CRC e auditores de carbono',
     tituloPainel: 'Apresentação da Revisão Pericial e Credenciamento',
     descricao:
-      'Atue na validação pericial formal de inventários e lastros dMRV. Vincule suas ARTs e RRTs com remuneração transparente por laudo auditado na rede técnica Orbis.',
+      'Atue na validação pericial formal de inventários e lastros dMRV, com remuneração transparente por laudo auditado na rede técnica Orbis.',
     destaque: 'Fluxo de revisão estruturado sob NBC TO 3000 do CFC e normas do CONFEA/CREA.',
     beneficios: [
       'Credenciamento profissional remunerado na infraestrutura Orbis',
@@ -295,7 +295,7 @@ export function SecaoPerfilAbas({ className = '', id = 'perfis-orbis' }: SecaoPe
 
                 <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2 text-xs text-slate-600 dark:text-[#94A3B8]">
                   <FileCheck className="w-4 h-4 text-emerald-600 dark:text-[#059669] shrink-0" />
-                  <span>Documento oficial: Atestado Orbis (com ART/RRT)</span>
+                  <span>Documento oficial: Atestado Orbis</span>
                 </div>
               </div>
             </div>

@@ -477,7 +477,7 @@ export default function RegistroPage() {
                 {role === 'parceiro'
                   ? 'Como Parceiro, sua conta receberá identificador exclusivo com prefixo ORB-PAR-XXXX e vínculo automático ao módulo fiscal/financeiro. Enquanto o cadastro aguarda liberação pela controladoria, seu painel exibirá o status de homologação.'
                   : role === 'perito'
-                    ? 'Como Perito Técnico, após criar sua conta você completará o credenciamento com número de ART/RRT e conselho regional para emitir laudos chancelados.'
+                    ? 'Como Perito Técnico, após criar sua conta você completará o credenciamento com documentação comprobatória de habilitação para emitir laudos chancelados.'
                     : role === 'cliente_acp'
                       ? 'Como Cliente ACP, sua conta receberá identificador exclusivo com prefixo ORB-ACP-XXXX e acesso direto ao Painel Corporativo e dMRV, sem necessidade de passar pelo funil prévio.'
                       : 'Como Cliente, você terá acesso imediato ao painel, importação de NF-e/SPED, diagnóstico SBCE e contratação de serviços.'}

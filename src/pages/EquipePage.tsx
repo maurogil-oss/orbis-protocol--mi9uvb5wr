@@ -118,7 +118,7 @@ export default function EquipePage() {
               <ul className="space-y-1.5 text-xs list-disc list-inside text-slate-600 dark:text-[#94A3B8]">
                 <li>Infraestrutura digital de prova documental e cálculo rastreável (dMRV).</li>
                 <li>
-                  Emissão do Atestado de Conformidade Orbis com ART/RRT de perito credenciado.
+                  Emissão do Atestado de Conformidade Orbis com chancela de perito credenciado.
                 </li>
                 <li>Armazenamento de hashes SHA-256 em trilha probatória imutável.</li>
                 <li>
@@ -218,15 +218,14 @@ export default function EquipePage() {
                   </h3>
                 </div>
                 <p className="text-xs sm:text-sm text-slate-600 dark:text-[#94A3B8] leading-relaxed">
-                  Rede de peritos técnicos, engenheiros ambientais e contadores credenciados com
-                  emissão de Anotação de Responsabilidade Técnica (ART via CREA), RRT (CAU) ou TRT
-                  (CFT). Cada laudo ou atestado pericial é assinado pelo profissional habilitado com
-                  fé pública.
+                  Rede de peritos técnicos, engenheiros ambientais e contadores credenciados na
+                  plataforma. Cada laudo ou atestado pericial é assinado pelo profissional
+                  habilitado com fé pública.
                 </p>
                 <div className="pt-2 text-xs text-slate-500 dark:text-[#94A3B8] space-y-1">
                   <div className="flex items-center gap-2">
                     <span className="text-blue-600 dark:text-[#60A5FA] font-bold">✓</span>
-                    <span>Responsabilidade técnica individual via ART/RRT/TRT</span>
+                    <span>Assinatura individual do perito habilitado em cada laudo</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="text-blue-600 dark:text-[#60A5FA] font-bold">✓</span>
@@ -400,7 +399,7 @@ export default function EquipePage() {
               <p className="text-xs text-slate-400 leading-relaxed">
                 A apólice corporativa contra Erros e Omissões (E&O / Responsabilidade Civil
                 Profissional) está em estruturação junto a seguradoras especializadas. A
-                responsabilidade técnica primária recai sobre o perito signatário via ART/RRT.
+                responsabilidade técnica primária recai sobre o perito signatário.
               </p>
             </div>
 

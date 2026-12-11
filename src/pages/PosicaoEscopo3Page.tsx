@@ -337,7 +337,7 @@ export default function PosicaoEscopo3Page() {
           </div>
         </section>
 
-        {/* 6. HONESTIDADE SOBRE VERIFICAÇÃO INDEPENDENTE (ISO 14064-3 / ART) */}
+        {/* 6. HONESTIDADE SOBRE VERIFICAÇÃO INDEPENDENTE (ISO 14064-3) */}
         <section
           aria-label="Honestidade sobre Níveis de Verificação e Auditoria"
           className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#0E1A2E] border border-slate-200 dark:border-slate-800 shadow-sm space-y-4"
@@ -363,9 +363,8 @@ export default function PosicaoEscopo3Page() {
               <li>
                 <strong>Primeiro Nível (Atendido pela Orbis):</strong> fornecemos dados primários em
                 padrão de auditoria (<em>Audit Grade</em>), memória de cálculo transparente e o{' '}
-                <strong>Atestado de Conformidade Orbis (com ART/RRT)</strong> acoplada por perito
-                técnico credenciado (CREA/CAU), com responsabilidade técnica civil e penal
-                identificável.
+                <strong>Atestado de Conformidade Orbis</strong> emitido por perito técnico
+                credenciado, com responsabilidade técnica civil e penal identificável.
               </li>
               <li>
                 <strong>Segundo Nível (Auditor Externo da Empresa):</strong> quando a empresa
