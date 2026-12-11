@@ -68,8 +68,8 @@ export const BloqueioSuaveImportacao: React.FC<BloqueioSuaveImportacaoProps> = (
         <div className="flex items-start gap-2 text-slate-600 dark:text-[#93A3B5]">
           <CheckCircle2 className="w-4 h-4 text-amber-600 dark:text-[#D9B36C] shrink-0 mt-0.5" />
           <span>
-            <strong>Radar Semanal (Plus de Receita):</strong> curadoria regulatória por faixas de
-            CNPJ (1=R$59, 5=R$149, 30=R$249, liberação manual).
+            <strong>Radar Semanal (Plus de Receita):</strong> curadoria regulatória por faixa de
+            porte (CNPJ), liberação manual.
           </span>
         </div>
       </div>

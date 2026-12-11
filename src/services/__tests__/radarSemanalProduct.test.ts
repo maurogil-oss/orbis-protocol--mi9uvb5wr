@@ -6,23 +6,24 @@ import {
 } from '@/services/radarSemanalService'
 
 describe('Radar Semanal - Regras de Negócio e Precificação por Faixa de CNPJs', () => {
-  it('deve ter exatamente os planos por faixa de CNPJs especificados', () => {
+  it('deve ter exatamente os planos por faixa de CNPJs especificados, sem valores em R$', () => {
     expect(PLANOS_RADAR_SEMANAL).toHaveLength(4)
 
+    // Decisão de pricing público: apenas faixas de porte, nunca valores em R$
     const p1 = PLANOS_RADAR_SEMANAL.find((p) => p.id === '1_cnpj')
     expect(p1).toBeDefined()
-    expect(p1?.precoMensal).toBe(59)
-    expect(p1?.precoTexto).toBe('R$ 59/mês')
+    expect(p1?.precoMensal).toBeNull()
+    expect(p1?.precoTexto).toBe('Por faixa de porte (CNPJ)')
 
     const p5 = PLANOS_RADAR_SEMANAL.find((p) => p.id === 'ate_5_cnpjs')
     expect(p5).toBeDefined()
-    expect(p5?.precoMensal).toBe(149)
-    expect(p5?.precoTexto).toBe('R$ 149/mês')
+    expect(p5?.precoMensal).toBeNull()
+    expect(p5?.precoTexto).toBe('Por faixa de porte (CNPJ)')
 
     const p30 = PLANOS_RADAR_SEMANAL.find((p) => p.id === 'ate_30_cnpjs')
     expect(p30).toBeDefined()
-    expect(p30?.precoMensal).toBe(249)
-    expect(p30?.precoTexto).toBe('R$ 249/mês')
+    expect(p30?.precoMensal).toBeNull()
+    expect(p30?.precoTexto).toBe('Por faixa de porte (CNPJ)')
 
     const pCorp = PLANOS_RADAR_SEMANAL.find((p) => p.id === 'acima_30_sob_consulta')
     expect(pCorp).toBeDefined()

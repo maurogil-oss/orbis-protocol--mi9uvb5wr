@@ -5,7 +5,8 @@ export interface ServicoCatalogoRecord {
   nome: string
   servico_id: string
   descricao: string
-  preco: number
+  /** Preço exato só existe no momento transacional (backend/PagBank); tabela pública usa faixas */
+  preco?: number
   tipo: 'avulso' | 'recorrente'
   ativo: boolean
   ordem: number
@@ -23,25 +24,22 @@ export interface CatalogoResult {
 
 export const PRODUTOS_REAIS_FALLBACK: Record<
   string,
-  { nome: string; preco: number; tipo: 'avulso' | 'recorrente'; descricao: string }
+  { nome: string; tipo: 'avulso' | 'recorrente'; descricao: string }
 > = {
   diagnostico: {
     nome: 'Diagnóstico Orbis (Essencial)',
-    preco: 490,
     tipo: 'avulso',
     descricao:
       'Primeiro resultado prévio validado por CNPJ com Hash de integridade criptográfica dMRV e Atestado Orbis.',
   },
   laudo_pericial: {
     nome: 'Laudo Pericial com ART (MOVER)',
-    preco: 2850,
     tipo: 'avulso',
     descricao:
-      'Chancela de perito homologado com ART/RRT acoplada, laudo NBC TO 3000 do CFC e dossiê para créditos MOVER.',
+      'Chancela de perito habilitado com ART/RRT acoplada, laudo NBC TO 3000 do CFC e dossiê para créditos MOVER.',
   },
   assinatura_bureau: {
     nome: 'Bureau ACP (Corporativo)',
-    preco: 7800,
     tipo: 'recorrente',
     descricao:
       'Gestão contínua, passaportes do fornecedor com revelação seletiva, dossiê contínuo BRDE/fomento e curva MAC.',
@@ -59,7 +57,12 @@ export async function listarServicosCatalogoComStatus(): Promise<CatalogoResult>
       let divergencia = false
       const marcados = records.map((r) => {
         const fb = PRODUTOS_REAIS_FALLBACK[r.servico_id]
-        const temDivergencia = fb ? Number(fb.preco) !== Number(r.preco) : false
+        // Preço exato não existe mais em fallback público: divergência só faz sentido
+        // quando ambos os lados têm preço transacional definido (uso interno/gestor)
+        const temDivergencia =
+          fb && fb.preco !== undefined && r.preco !== undefined
+            ? Number(fb.preco) !== Number(r.preco)
+            : false
         if (temDivergencia) divergencia = true
         return {
           ...r,
@@ -84,7 +87,6 @@ export async function listarServicosCatalogoComStatus(): Promise<CatalogoResult>
       nome: item.nome,
       servico_id: key,
       descricao: item.descricao,
-      preco: item.preco,
       tipo: item.tipo,
       ativo: true,
       ordem: index + 1,
@@ -126,7 +128,6 @@ export async function obterServicoCatalogo(
       nome: fallback.nome,
       servico_id: servicoId,
       descricao: fallback.descricao,
-      preco: fallback.preco,
       tipo: fallback.tipo,
       ativo: true,
       ordem: 1,

@@ -74,7 +74,7 @@ const opcoes: Opcao[] = [
     letra: 'd',
     nome: 'Operação manual pelo Bureau',
     resumo:
-      'O time Orbis/Bureau opera a plataforma em nome do associado — modelo serviço, como o Bureau ACP (R$ 7.800) já faz hoje.',
+      'O time Orbis/Bureau opera a plataforma em nome do associado — modelo serviço, como o Bureau ACP (faixa sob consulta) já faz hoje.',
     custo: 'Custo operacional por cliente (não de código)',
     prazo: 'Imediato',
     risco: 'Baixo código, escala limitada por gente',

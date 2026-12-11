@@ -7,7 +7,6 @@ export type StatusCobranca = 'pendente' | 'pendente_simulacao' | 'pago' | 'expir
 export interface ServicoPrecoInfo {
   id: ServicoCobrancaId
   nome: string
-  valor: number
   descricao: string
   detalhes: string[]
 }
@@ -16,7 +15,6 @@ export const SERVICOS_COBRANCA: Record<ServicoCobrancaId, ServicoPrecoInfo> = {
   diagnostico: {
     id: 'diagnostico',
     nome: 'Diagnóstico Orbis',
-    valor: 490,
     descricao: 'Primeiro resultado prévio validado, com Hash de integridade e demais entregas.',
     detalhes: [
       'Primeiro resultado prévio validado por CNPJ',
@@ -28,12 +26,11 @@ export const SERVICOS_COBRANCA: Record<ServicoCobrancaId, ServicoPrecoInfo> = {
   laudo_pericial: {
     id: 'laudo_pericial',
     nome: 'Laudo Pericial com ART',
-    valor: 2850,
     descricao:
-      'Chancela de perito homologado, auditoria técnica aprofundada e apuração probatória.',
+      'Chancela de perito habilitado, auditoria técnica aprofundada e apuração probatória.',
     detalhes: [
       'Tudo do Diagnóstico Orbis',
-      'Chancela de perito homologado com ART/RRT acoplada',
+      'Chancela de perito habilitado com ART/RRT acoplada',
       'Laudo pericial emitido sob a norma NBC TO 3000 do CFC',
       'Dossiê preparatório para créditos do Programa MOVER e Green Capital',
       'Ingestão de XMLs de NF-e e conciliação probatória',
@@ -42,7 +39,6 @@ export const SERVICOS_COBRANCA: Record<ServicoCobrancaId, ServicoPrecoInfo> = {
   assinatura_bureau: {
     id: 'assinatura_bureau',
     nome: 'Bureau ACP',
-    valor: 7800,
     descricao: 'Gestão contínua, passaportes do fornecedor e dossiê BRDE/fomento.',
     detalhes: [
       'Tudo do Laudo Pericial com ART',

@@ -339,7 +339,7 @@ export function BureauACP() {
               PASSAPORTE DO FORNECEDOR COM REVELAÇÃO SELETIVA
             </h1>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-[#94A3B8] mt-1 max-w-3xl">
-              Plataforma de homologação técnica e climática para cadeias compradoras. Revelação
+              Plataforma de validação técnica e climática para cadeias compradoras. Revelação
               seletiva: compradores acessam indicadores verificados (kg CO₂e/kg, Score ESG, Curva
               MAC e Dossiê BRDE) sem expor margens comerciais ou preços estratégicos.
             </p>

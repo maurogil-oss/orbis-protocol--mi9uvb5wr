@@ -314,7 +314,9 @@ export default function CheckoutPage() {
               <div className="text-right">
                 <span className="text-xs text-[#93A3B5] block">Valor Total</span>
                 <div className="font-heading font-black text-3xl text-[#12B886]">
-                  R$ {cobranca.valor?.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
+                  {cobranca.valor !== undefined && cobranca.valor !== null
+                    ? `R$ ${cobranca.valor.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`
+                    : 'Conforme faixa contratada'}
                 </div>
               </div>
             </div>
@@ -538,7 +540,6 @@ export default function CheckoutPage() {
                 const s = SERVICOS_COBRANCA[key]
                 const catItem = catalogo[key]
                 const nomeExibicao = catItem?.nome || s.nome
-                const precoExibicao = catItem?.preco ?? s.valor
                 const descExibicao = catItem?.descricao || s.descricao
                 const isSelected = servicoSelecionado === key
 
@@ -565,8 +566,8 @@ export default function CheckoutPage() {
                       <h3 className="font-heading font-bold text-base text-[#F4F7FA] mb-2 leading-snug">
                         {nomeExibicao}
                       </h3>
-                      <div className="font-heading font-black text-2xl text-[#12B886] mb-3">
-                        R$ {precoExibicao.toLocaleString('pt-BR')}
+                      <div className="font-heading font-black text-lg text-[#12B886] mb-3">
+                        Por faixa de porte (CNPJ)
                       </div>
                       <p className="text-[11px] text-[#93A3B5] leading-relaxed mb-4">
                         {descExibicao}
@@ -652,17 +653,10 @@ export default function CheckoutPage() {
               <div>
                 <span className="text-xs text-[#93A3B5]">Total a Faturar:</span>
                 <div className="font-heading font-black text-2xl text-[#12B886]">
-                  R${' '}
-                  {(
-                    catalogo[servicoSelecionado]?.preco ??
-                    SERVICOS_COBRANCA[servicoSelecionado as ServicoCobrancaId]?.valor ??
-                    490
-                  ).toLocaleString('pt-BR', {
-                    minimumFractionDigits: 2,
-                  })}
+                  Por faixa de porte (CNPJ)
                 </div>
                 <span className="text-[11px] text-[#93A3B5]">
-                  Pagamento via PIX com emissão imediata de NFS-e
+                  Valor exato apresentado no QR Code PIX no momento da liquidação • NFS-e imediata
                 </span>
               </div>
 

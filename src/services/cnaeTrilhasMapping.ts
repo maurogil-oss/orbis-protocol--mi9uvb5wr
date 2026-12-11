@@ -308,7 +308,7 @@ const REGRAS_CNAE: MapeamentoCNAERegra[] = [
       protocoloNome: 'Serviços Especializados & Perícias Técnicas',
       nomeSegmento: 'Perícia, Auditoria Contábil, Engenharia ou Advocacia',
       descricaoSugestao:
-        'Identificamos perfil pericial ou de auditoria técnica. Você é elegível para se credenciar como Perito Técnico Homologado no Orbis Protocol com chancela ART/CRC e remuneração profissional por laudo dMRV.',
+        'Identificamos perfil pericial ou de auditoria técnica. Você é elegível para se credenciar como Perito Técnico validado no Orbis Protocol com chancela ART/CRC e remuneração profissional por laudo dMRV.',
       destaquesRegulatorios: [
         'Normas Periciais NBC TO 3000 e ABNT ISO 14064-3',
         'Acoplamento de ART (CREA) ou Certidão de Perito CRC',

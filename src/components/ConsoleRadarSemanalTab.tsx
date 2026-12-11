@@ -538,9 +538,9 @@ export function ConsoleRadarSemanalTab() {
                   }
                   className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0A1628] border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC]"
                 >
-                  <option value="1_cnpj">1 CNPJ (R$ 59/mês)</option>
-                  <option value="ate_5_cnpjs">Até 5 CNPJs (R$ 149/mês)</option>
-                  <option value="ate_30_cnpjs">Até 30 CNPJs (R$ 249/mês)</option>
+                  <option value="1_cnpj">1 CNPJ — faixa 1</option>
+                  <option value="ate_5_cnpjs">Até 5 CNPJs — faixa 2</option>
+                  <option value="ate_30_cnpjs">Até 30 CNPJs — faixa 3</option>
                   <option value="acima_30_sob_consulta">Acima de 30 CNPJs (Sob Consulta)</option>
                 </select>
               </div>

@@ -35,7 +35,7 @@ const pacotes: Pacote[] = [
     icon: Building,
     segmento: 'Pequenas',
     produto: 'Assinatura Essencial + "Conformidade Empresarial"',
-    preco: 'R$ 59/mês (até 10 CNPJs) — proposto',
+    preco: 'Faixa 1 (até 10 CNPJs) — proposto',
     publico: 'Pequenas empresas com até 10 CNPJs',
     dor: 'Clientes grandes e bancos começam a pedir dados ambientais que a empresa não sabe produzir.',
     inclui: [
@@ -50,7 +50,7 @@ const pacotes: Pacote[] = [
     icon: Building2,
     segmento: 'Médias',
     produto: 'Assinatura Profissional + Aconselhamento + Contador',
-    preco: 'R$ 149/mês (11–50 CNPJs) — proposto',
+    preco: 'Faixa 2 (11–50 CNPJs) — proposto',
     publico: 'Médias empresas, often múltiplas filiais',
     dor: 'Conformidade dispersa entre sócios, contador e operação; nada consolidado para auditoria.',
     inclui: [
@@ -65,7 +65,7 @@ const pacotes: Pacote[] = [
     icon: Landmark,
     segmento: 'Grandes',
     produto: 'Assinatura Corporativo e/ou Bureau ACP',
-    preco: 'R$ 249/mês (51+ CNPJs) e/ou Bureau R$ 7.800 — proposto',
+    preco: 'Faixa 3 (51+ CNPJs) e/ou Bureau contínuo (faixa sob consulta) — proposto',
     publico: 'Grandes empresas e grupos com cadeia de fornecedores',
     dor: 'Pressão de escopo 3: precisa que a cadeia comprove práticas, não apenas declare boas intenções.',
     inclui: [

@@ -55,14 +55,14 @@ export default function Planos() {
     }
   }, [isAuthenticated])
 
+  // Decisão de pricing público: NENHUM valor em R$ na tabela — apenas faixas
+  // de porte/CNPJ, com proposta sob medida no checkout (momento transacional).
+  // Valores em R$ só aparecem no histórico transacional do próprio usuário
+  // (cobranças já liquidadas/pagáveis), nunca na tabela pública de planos.
   const formatPreco = (preco?: number) => {
     if (preco === undefined) return ''
     return `R$ ${preco.toLocaleString('pt-BR')}`
   }
-
-  const precoEssencial = catalogo['diagnostico']?.preco ?? 490
-  const precoMover = catalogo['laudo_pericial']?.preco ?? 2850
-  const precoCorp = catalogo['assinatura_bureau']?.preco ?? 7800
 
   const planos = [
     {
@@ -71,8 +71,8 @@ export default function Planos() {
       nome: catalogo['diagnostico']?.nome || 'Plano Essencial dMRV',
       servicoTitulo: 'Pegada Contínua Ilimitada',
       indicacao: 'Pequenas e Médias Empresas (PME)',
-      valorNumerico: precoEssencial,
-      valorFormatado: formatPreco(precoEssencial),
+      valorFaixa: 'Por faixa de porte (CNPJ)',
+      faixaDetalhe: 'Proposta técnica sob medida após o diagnóstico gratuito',
       periodo: 'por CNPJ / anual',
       chamariz:
         'Pegada de carbono contínua ilimitada, laudo pericial e situação tributária contínua.',
@@ -96,8 +96,8 @@ export default function Planos() {
       nome: catalogo['laudo_pericial']?.nome || 'Plano MOVER & Centros de Desmonte',
       servicoTitulo: 'Laudo Pericial com ART / RRT',
       indicacao: 'Exclusivo Segmento Automotivo & Centros de Desmonte DETRAN',
-      valorNumerico: precoMover,
-      valorFormatado: formatPreco(precoMover),
+      valorFaixa: 'Por faixa de porte (CNPJ)',
+      faixaDetalhe: 'Proposta técnica sob medida após o diagnóstico gratuito',
       periodo: 'por laudo validado',
       chamariz:
         'Pegada contínua ilimitada + Laudo pericial com chancela de perito habilitado (ART/RRT).',
@@ -121,8 +121,8 @@ export default function Planos() {
       nome: catalogo['assinatura_bureau']?.nome || 'Plano Corporativo Enterprise',
       servicoTitulo: 'Bureau ACP & Gestão Contínua',
       indicacao: 'Indústrias Reguladas & Grandes Exportadores',
-      valorNumerico: precoCorp,
-      valorFormatado: formatPreco(precoCorp),
+      valorFaixa: 'Por faixa de porte (CNPJ)',
+      faixaDetalhe: 'Proposta técnica sob medida após o diagnóstico gratuito',
       periodo: 'anual / gestão contínua',
       chamariz:
         'Pegada contínua multi-filiais, laudos periciais e Radar Semanal por faixas de CNPJs.',
@@ -170,13 +170,13 @@ export default function Planos() {
                 Aviso de Contingência de Preços (Parecer CFO):
               </strong>
               <p className="leading-relaxed">
-                Preço exibido de tabela de contingência — confirme o valor vigente no Console de
-                Gestão antes de liquidar.
+                Faixas de porte exibidas em regime de contingência — confirme a faixa vigente no
+                Console de Gestão antes de liquidar.
               </p>
               <p className="text-[11px] text-[#93A3B5]">
                 A leitura direta da coleção{' '}
                 <code className="font-mono text-[#D9B36C]">servicos_catalogo</code> está operando em
-                regime de proteção. Qualquer divergência entre o valor da contingência e o banco
+                regime de proteção. Qualquer divergência entre a faixa de contingência e o banco
                 será bloqueada na liquidação com justificativa obrigatória.
               </p>
             </div>
@@ -229,7 +229,7 @@ export default function Planos() {
                 <h3 className="font-heading font-bold text-base text-[#F4F7FA] mt-0.5">
                   Cadastro Gratuito
                 </h3>
-                <div className="text-lg font-black text-[#F4F7FA] my-2">R$ 0</div>
+                <div className="text-lg font-black text-[#F4F7FA] my-2">Gratuito</div>
                 <p className="text-xs text-[#93A3B5] mb-4">
                   Entrega o diagnóstico completo do CNPJ (elegibilidade, protocolos aplicáveis e
                   comparativo regulatório) <strong>sem valores de nota</strong>.
@@ -352,9 +352,9 @@ export default function Planos() {
                   </span>
                 </div>
                 <p className="text-[#93A3B5] mt-1">
-                  Disponível por faixas de CNPJs monitorados: <strong>1 CNPJ = R$ 59/mês</strong> |{' '}
-                  <strong>5 CNPJs = R$ 149/mês</strong> | <strong>30 CNPJs = R$ 249/mês</strong>{' '}
-                  (acima sob consulta).
+                  Disponível por faixas de CNPJs monitorados: <strong>faixa 1 CNPJ</strong> |{' '}
+                  <strong>faixa até 5 CNPJs</strong> | <strong>faixa até 30 CNPJs</strong> (acima,
+                  faixa enterprise sob consulta).
                 </p>
                 <p className="text-[11px] text-[#93A3B5]/80 mt-1 italic">
                   * A liberação do Radar Semanal é realizada de forma manual pela equipe técnica no
@@ -402,16 +402,16 @@ export default function Planos() {
                   <p className="text-xs text-[#93A3B5] mt-2 leading-relaxed">{p.descricao}</p>
                 </div>
 
-                {/* Preço em destaque */}
+                {/* Preço em destaque: apenas faixa de porte, nunca valor em R$ */}
                 <div className="py-4 border-y border-[rgba(244,247,250,0.08)] mb-6">
                   <div className="flex items-baseline gap-1.5">
-                    <span className="font-heading font-black text-3xl sm:text-4xl text-[#12B886]">
-                      {p.valorFormatado}
+                    <span className="font-heading font-black text-2xl sm:text-3xl text-[#12B886]">
+                      {p.valorFaixa}
                     </span>
                     <span className="text-xs text-[#93A3B5] font-medium">{p.periodo}</span>
                   </div>
                   <span className="text-[11px] text-[#D9B36C] block mt-1.5 font-medium leading-tight">
-                    {p.chamariz}
+                    {p.faixaDetalhe} · {p.chamariz}
                   </span>
                 </div>
 
@@ -435,7 +435,7 @@ export default function Planos() {
                     to={`/checkout?servico=${p.servicoId}`}
                     className="w-full py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 bg-[#12B886] text-[#0A0E12] hover:bg-[#0CA678] transition-all shadow-emerald-glow"
                   >
-                    <span>Contratar por {p.valorFormatado}</span>
+                    <span>Contratar por faixa de porte</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                 ) : (
@@ -444,7 +444,7 @@ export default function Planos() {
                     to={`/checkout?servico=${p.servicoId}`}
                     className="w-full py-3.5 rounded-xl font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 bg-[#16202B] border border-[rgba(244,247,250,0.2)] text-[#F4F7FA] hover:bg-[#1F2C3A] hover:border-[rgba(244,247,250,0.35)] transition-all"
                   >
-                    <span>Contratar por {p.valorFormatado}</span>
+                    <span>Contratar por faixa de porte</span>
                     <ArrowRight className="w-4 h-4 text-[#93A3B5]" />
                   </Link>
                 )}
@@ -526,7 +526,9 @@ export default function Planos() {
                     <div className="flex items-center gap-3">
                       <div className="text-right">
                         <span className="font-heading font-black text-base text-[#12B886] block">
-                          R$ {cob.valor?.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
+                          {cob.valor !== undefined && cob.valor !== null
+                            ? formatPreco(cob.valor)
+                            : 'Valor da sua cobrança'}
                         </span>
                       </div>
                       <Link

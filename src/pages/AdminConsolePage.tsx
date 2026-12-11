@@ -2640,8 +2640,8 @@ export default function AdminConsolePage() {
                     Calendário de Cobrança Recorrente & Gestão de Inadimplência
                   </h2>
                   <p className="text-xs text-[#93A3B5]">
-                    Controle do Bureau ACP (R$ 7.800/mês), agendamento diário de renovação (cron
-                    D+1) e detecção defensiva de cobranças vencidas (+7 dias).
+                    Controle do Bureau ACP (faixa de porte/CNPJ), agendamento diário de renovação
+                    (cron D+1) e detecção defensiva de cobranças vencidas (+7 dias).
                   </p>
                 </div>
 

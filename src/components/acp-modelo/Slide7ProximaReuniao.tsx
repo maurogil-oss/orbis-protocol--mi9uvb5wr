@@ -9,7 +9,7 @@ const decisoes = [
     numero: '1',
     titulo: 'Valores finais por porte',
     detalhe:
-      'Aprovar (ou ajustar) os valores propostos: MEI gratuito/simbólico, Pequenas R$ 59/mês, Médias R$ 149/mês, Grandes R$ 249/mês e/ou Bureau R$ 7.800.',
+      'Aprovar (ou ajustar) a matriz de faixas de porte proposta: MEI gratuito/simbólico, Pequenas (faixa 1), Médias (faixa 2), Grandes (faixa 3) e/ou Bureau contínuo (faixa sob consulta).',
   },
   {
     numero: '2',

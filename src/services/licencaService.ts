@@ -5,7 +5,7 @@
  * 1. Produto CENTRAL: Pegada de carbono das notas fiscais e produtos (informação rápida e consistente).
  * 2. Tributo (PLUS de atração): "Situação tributária da empresa em relação à reforma tributária"
  *    - NUNCA prometer achado de crédito ou recuperação de dinheiro escondido.
- * 3. Radar Semanal (PLUS de receita): Monitoramento regulatório contínuo por faixas (1=R$59, 5=R$149, 30=R$249, acima sob consulta). Liberação manual pelo Console v1.
+ * 3. Radar Semanal (PLUS de receita): Monitoramento regulatório contínuo por faixa de porte (CNPJ), faixas acima sob consulta. Liberação manual pelo Console v1.
  * 4. Cadastro Gratuito: Entrega o diagnóstico completo do CNPJ (elegibilidade, protocolos aplicáveis, comparativo) SEM valores de nota.
  * 5. Trial de 15 dias: Sem cartão de crédito, LIMITE EXATO DE 5 NOTAS INICIAIS.
  * 6. Plano Contratado: Pegada contínua ilimitada + Laudo pericial (hash, chancela, DPP, exportações auditáveis) + Situação tributária contínua + Radar Semanal como plus.

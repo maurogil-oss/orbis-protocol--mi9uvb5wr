@@ -9,7 +9,7 @@ const destaques = [
     icon: ShieldCheck,
     titulo: 'Parceria existente',
     texto:
-      'A ACP Paraná & Peritos já figura como parceira/afiliada com comissão configurável, e o produto "Bureau ACP (Corporativo)" de R$ 7.800 já está no catálogo comercial da plataforma.',
+      'A ACP Paraná & Peritos já figura como parceira/afiliada com comissão configurável, e o produto "Bureau ACP (Corporativo)" (faixa sob consulta) já está no catálogo comercial da plataforma.',
   },
   {
     icon: FileCheck2,

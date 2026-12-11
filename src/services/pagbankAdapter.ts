@@ -82,7 +82,7 @@ export interface PagBankChargeCreatePayload {
     reference_id: string
     name: string
     quantity: number
-    unit_amount: number // em centavos: R$ 490,00 -> 49000
+    unit_amount: number // em centavos: valor transacional do momento da liquidação (definido no backend)
   }>
   qr_codes: Array<{
     amount: {

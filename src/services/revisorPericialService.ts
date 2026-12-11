@@ -91,23 +91,23 @@ export function getInfoCtaPlano(planoId: ServicoCobrancaId): {
   if (planoId === 'assinatura_bureau') {
     return {
       titulo: 'Bureau ACP — Gestão Contínua & Curva MAC',
-      valorFormatado: 'R$ 7.800',
-      descricaoCta: 'Adequar com Assinatura Bureau ACP — R$ 7.800',
+      valorFormatado: 'Por faixa de porte',
+      descricaoCta: 'Adequar com Assinatura Bureau ACP — sob consulta por faixa de porte',
       badgeLabel: 'Recomendação Estrutural Contínua',
     }
   }
   if (planoId === 'diagnostico') {
     return {
       titulo: 'Diagnóstico Orbis — Validação Prévia',
-      valorFormatado: 'R$ 490',
-      descricaoCta: 'Iniciar com Diagnóstico Orbis — R$ 490',
+      valorFormatado: 'Por faixa de porte',
+      descricaoCta: 'Iniciar com Diagnóstico Orbis — sob consulta por faixa de porte',
       badgeLabel: 'Validação Preliminar',
     }
   }
   return {
     titulo: 'Laudo Pericial com ART / RRT',
-    valorFormatado: 'R$ 2.850',
-    descricaoCta: 'Corrigir com laudo chancelado — R$ 2.850',
+    valorFormatado: 'Por faixa de porte',
+    descricaoCta: 'Corrigir com laudo chancelado — sob consulta por faixa de porte',
     badgeLabel: 'Correção Pericial com Validade Jurídica',
   }
 }

@@ -39,11 +39,13 @@ describe('Integração de Pagamento PagBank (Adapter, Cobrança, Degradação e 
 
   describe('1. Adapter PagBank (construção de payload e extração de dados)', () => {
     it('constrói payload correto de Ordem PIX v4 no padrão PagBank (valores em centavos e itens)', () => {
+      // Valor transacional do momento da liquidação (definido no backend) — nunca exposto na tabela pública
+      const VALOR_TRANSACIONAL_TESTE = 490
       const payload = buildPagBankOrderPayload({
         referenceId: 'TXID-TEST-001',
         servicoId: 'diagnostico',
         servicoNome: 'Diagnóstico Orbis',
-        valorReais: 490,
+        valorReais: VALOR_TRANSACIONAL_TESTE,
         tomadorNome: 'Empresa Teste Sustentável Ltda',
         tomadorCpfCnpj: '12.345.678/0001-90',
         tomadorEmail: 'financeiro@empresa.com.br',
@@ -55,8 +57,8 @@ describe('Integração de Pagamento PagBank (Adapter, Cobrança, Degradação e 
       expect(payload.customer.name).toBe('Empresa Teste Sustentável Ltda')
       expect(payload.customer.tax_id).toBe('12345678000190') // sem pontuação
       expect(payload.customer.email).toBe('financeiro@empresa.com.br')
-      expect(payload.items[0].unit_amount).toBe(49000) // R$ 490 em centavos
-      expect(payload.qr_codes[0].amount.value).toBe(49000)
+      expect(payload.items[0].unit_amount).toBe(VALOR_TRANSACIONAL_TESTE * 100)
+      expect(payload.qr_codes[0].amount.value).toBe(VALOR_TRANSACIONAL_TESTE * 100)
       expect(payload.notification_urls).toContain(
         'https://orbisprotocol.org/backend/v1/cobranca/webhook',
       )
