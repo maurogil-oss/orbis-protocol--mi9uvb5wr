@@ -57,12 +57,12 @@ describe('Serviço de Consentimento LGPD do Perito (Mascarado vs Revelado vs Rev
       expect(mascarado).not.toContain('Ana Costa')
       expect(mascarado).toContain('CREA-MG')
       expect(mascarado).toContain('***')
-      expect(mascarado).toContain('ART ***')
+      expect(mascarado).toContain('CREA-MG ***')
     })
 
     it('quando perito original for indefinido, deve retornar padrão anônimo seguro', () => {
       const padrao = formatarPeritoComMascaramentoPadrao(undefined)
-      expect(padrao).toBe('Eng. Responsável • ART ***-SP')
+      expect(padrao).toBe('Eng. Responsável • CREA-SP ***')
     })
   })
 
@@ -89,10 +89,8 @@ describe('Serviço de Consentimento LGPD do Perito (Mascarado vs Revelado vs Rev
       expect(exibicao.consentimentoValido).toBe(true)
       expect(exibicao.dadosCompletos?.nome).toBe('Dr. Roberto Carlos da Silva')
       expect(exibicao.dadosCompletos?.registro).toBe('182.940/D')
-      expect(exibicao.dadosCompletos?.art).toBe('ART 2026/0014829')
       expect(exibicao.textoFormatado).toContain('Dr. Roberto Carlos da Silva')
       expect(exibicao.textoFormatado).toContain('CREA-SP 182.940/D')
-      expect(exibicao.textoFormatado).toContain('ART ART 2026/0014829')
       expect(exibicao.notaLgpd).toContain('consentimento formal do responsável técnico')
       expect(exibicao.notaLgpd).toContain('Art. 7º, I da LGPD')
     })

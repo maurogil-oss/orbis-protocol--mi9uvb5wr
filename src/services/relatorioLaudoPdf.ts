@@ -1225,7 +1225,7 @@ export function gerarHtmlRelatorioDossie(dados: DadosRelatorioDossie, hashSha256
         dados.identificacao.peritoCredenciado
           ? `
       <div style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed #D1D5DB; font-size: 8pt; color: #065F46; background: #ECFDF5; padding: 8px; border-radius: 4px;">
-        <strong>CHANCELA DE RESPONSABILIDADE TÉCNICA (PERITO HOMOLOGADO):</strong><br/>
+        <strong>CHANCELA DE RESPONSABILIDADE TÉCNICA (quando houver responsável técnico designado):</strong><br/>
         Responsável Técnico: <strong>${dados.identificacao.peritoCredenciado.nome}</strong> • 
         Registro: <strong>${dados.identificacao.peritoCredenciado.conselho}-${dados.identificacao.peritoCredenciado.uf} ${dados.identificacao.peritoCredenciado.registro}</strong><br/>
 
