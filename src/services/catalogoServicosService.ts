@@ -53,27 +53,18 @@ export async function listarServicosCatalogoComStatus(): Promise<CatalogoResult>
       filter: 'ativo = true',
     })
     if (records.length > 0) {
-      // Verificar se há divergência com tabela padrão de fallback
-      let divergencia = false
-      const marcados = records.map((r) => {
-        const fb = PRODUTOS_REAIS_FALLBACK[r.servico_id]
-        // Preço exato não existe mais em fallback público: divergência só faz sentido
-        // quando ambos os lados têm preço transacional definido (uso interno/gestor)
-        const temDivergencia =
-          fb && fb.preco !== undefined && r.preco !== undefined
-            ? Number(fb.preco) !== Number(r.preco)
-            : false
-        if (temDivergencia) divergencia = true
-        return {
-          ...r,
-          isFallback: false,
-          divergenciaDetectada: temDivergencia,
-        }
-      })
+      const marcados = records.map((r) => ({
+        ...r,
+        isFallback: false,
+        // Preço exato não existe mais em fallback público (só faixas): divergência
+        // de valores seria checada apenas contra valores transacionais internos
+        // do gestor, fora desta listagem pública.
+        divergenciaDetectada: false,
+      }))
       return {
         itens: marcados,
         isFallback: false,
-        divergenciaDetectada: divergencia,
+        divergenciaDetectada: false,
       }
     }
   } catch (err) {
