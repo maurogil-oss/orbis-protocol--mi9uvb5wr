@@ -9,6 +9,7 @@ import { Badge } from '@/components/ui/badge'
 import {
   criarCompartilhamento,
   listarCompartilhamentos,
+  listarVersoesPassaporte,
   montarUrlCompartilhamento,
   obterPassaporteFornecedor,
   atualizarCompartilhamento,
@@ -19,7 +20,9 @@ import {
   type ChaveIndicador,
   type CompartilhamentoPassaporte,
   type PassaporteFornecedor,
+  type VersaoPassaporte,
 } from '@/services/passaporteFornecedorService'
+import { HistoricoVersoesPassaporte } from '@/components/HistoricoVersoesPassaporte'
 
 const VAZIO: Record<ChaveIndicador, boolean> = {
   kg_co2e_por_kg: false,
@@ -33,6 +36,7 @@ export function PassaporteFornecedorSection() {
   const [carregando, setCarregando] = useState(true)
   const [passaporte, setPassaporte] = useState<PassaporteFornecedor | null>(null)
   const [compartilhamentos, setCompartilhamentos] = useState<CompartilhamentoPassaporte[]>([])
+  const [versoes, setVersoes] = useState<VersaoPassaporte[]>([])
   const [novoCompradorNome, setNovoCompradorNome] = useState('')
   const [novoCompradorEmail, setNovoCompradorEmail] = useState('')
   const [novoLiberados, setNovoLiberados] = useState<Record<ChaveIndicador, boolean>>(VAZIO)
@@ -48,6 +52,11 @@ export function PassaporteFornecedorSection() {
           const lista = await listarCompartilhamentos(p.id)
           if (!vivol) return
           setCompartilhamentos(lista)
+          // Histórico de versões: linha do tempo só do fornecedor — se falhar,
+          // não bloqueia a seção (aparece como "nenhuma versão").
+          const v = await listarVersoesPassaporte(p.id)
+          if (!vivol) return
+          setVersoes(v)
         }
       } finally {
         if (vivol) setCarregando(false)
@@ -62,6 +71,8 @@ export function PassaporteFornecedorSection() {
     if (!passaporte) return
     const lista = await listarCompartilhamentos(passaporte.id)
     setCompartilhamentos(lista)
+    const v = await listarVersoesPassaporte(passaporte.id)
+    setVersoes(v)
   }
 
   const criar = async () => {
@@ -368,6 +379,13 @@ export function PassaporteFornecedorSection() {
               ))}
             </ul>
           )}
+        </section>
+
+        <section aria-labelledby="passaporte-historico-titulo" className="border-t pt-6">
+          <h3 id="passaporte-historico-titulo" className="text-sm font-semibold sr-only">
+            Histórico de versões
+          </h3>
+          <HistoricoVersoesPassaporte versoes={versoes} />
         </section>
       </CardContent>
     </Card>

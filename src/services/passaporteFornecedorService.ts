@@ -80,6 +80,22 @@ export interface CompartilhamentoPassaporte {
   updated: string
 }
 
+export interface VersaoPassaporte {
+  id: string
+  passaporte: string
+  usuario: string
+  kg_co2e_por_kg: number | null
+  kg_co2e_por_kg_lote: string
+  kg_co2e_por_kg_apurado_em: string
+  score_esg: number | null
+  curva_mac_json: IndicadorCurvaMac['iniciativas'] | null
+  dossie_elegibilidade_json: IndicadorDossieBrde['elegibilidade'] | null
+  fonte_dados: 'lotes_plataforma' | 'manual_estimativa' | ''
+  config_revelacao_json: Partial<Record<string, boolean>>
+  snapshot_em: string
+  created: string
+}
+
 export interface PassaporteFornecedor {
   id: string
   usuario: string
@@ -148,6 +164,20 @@ export async function listarCompartilhamentos(
     filter: `passaporte = "${passaporteId}"`,
     sort: '-created',
   })) as unknown as CompartilhamentoPassaporte[]
+}
+
+// ---------- Histórico de versões (somente fornecedor, nunca público) ----------
+
+export async function listarVersoesPassaporte(passaporteId: string): Promise<VersaoPassaporte[]> {
+  try {
+    return (await pb.collection('fornecedores_passaportes_versoes').getFullList({
+      filter: `passaporte = "${passaporteId}"`,
+      sort: '-created',
+    })) as unknown as VersaoPassaporte[]
+  } catch {
+    // Falha ao ler o histórico não bloqueia a seção do passaporte.
+    return []
+  }
 }
 
 export async function criarCompartilhamento(params: {

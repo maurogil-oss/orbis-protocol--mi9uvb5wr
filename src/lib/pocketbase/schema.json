@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T00:42:14.832Z",
+  "generatedAt": "2026-12-11T01:07:13.337Z",
   "collections": [
     {
       "name": "users",
@@ -6487,6 +6487,105 @@
         "CREATE UNIQUE INDEX idx_comp_pass_token ON compartilhamentos_passaportes (token)",
         "CREATE INDEX idx_comp_pass_passaporte ON compartilhamentos_passaportes (passaporte)",
         "CREATE INDEX idx_comp_pass_criado_por ON compartilhamentos_passaportes (criado_por)"
+      ]
+    },
+    {
+      "name": "fornecedores_passaportes_versoes",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.id != '' && usuario = @request.auth.id",
+        "view": "@request.auth.id != '' && usuario = @request.auth.id",
+        "create": null,
+        "update": null,
+        "delete": null
+      },
+      "fields": [
+        {
+          "name": "passaporte",
+          "type": "relation",
+          "required": true,
+          "system": false,
+          "collectionRef": "fornecedores_passaportes"
+        },
+        {
+          "name": "usuario",
+          "type": "relation",
+          "required": true,
+          "system": false,
+          "collectionRef": "users"
+        },
+        {
+          "name": "kg_co2e_por_kg",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "score_esg",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "curva_mac_json",
+          "type": "json",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "dossie_elegibilidade_json",
+          "type": "json",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "kg_co2e_por_kg_lote",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "kg_co2e_por_kg_apurado_em",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "fonte_dados",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "config_revelacao_json",
+          "type": "json",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "snapshot_em",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_passaporte_versoes_passaporte ON fornecedores_passaportes_versoes (passaporte)",
+        "CREATE INDEX idx_passaporte_versoes_usuario ON fornecedores_passaportes_versoes (usuario)"
       ]
     }
   ]
