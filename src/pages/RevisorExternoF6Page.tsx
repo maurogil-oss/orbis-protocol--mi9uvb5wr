@@ -1007,8 +1007,7 @@ export function RevisorExternoF6Page() {
                         Assinatura do Revisor Pericial Independente
                       </p>
                       <p className="text-[10px] text-slate-500 dark:text-[#94A3B8]">
-                        Atestado de Conformidade Orbis (com ART/RRT vinculada) • Verificação de
-                        Reprodução F6
+                        Atestado Orbis • Verificação de Reprodução F6
                       </p>
                     </div>
                   </div>
@@ -1281,7 +1280,7 @@ export function RevisorExternoF6Page() {
                 Verificador Público de Selos & DPP:
               </strong>
               <p>
-                Consulte o lastro documental e a autenticidade de atestados com ART em{' '}
+                Consulte o lastro documental e a autenticidade de atestados em{' '}
                 <Link
                   to="/verificador"
                   className="text-emerald-600 dark:text-[#059669] underline font-mono hover:text-emerald-700"

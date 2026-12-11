@@ -1360,7 +1360,7 @@ export default function Diagnostico() {
                         </option>
                       </select>
                       <p className="text-[11px] text-[#93A3B5]/80 mt-1">
-                        Define os termos de responsabilidade técnica e o tipo de chancela requerida.
+                        Identifica o perfil do solicitante do diagnóstico.
                       </p>
                     </div>
 
@@ -1376,7 +1376,7 @@ export default function Diagnostico() {
                         className="w-full px-4 py-3 rounded-lg bg-[#0A0E12] border border-[rgba(244,247,250,0.15)] text-[#F4F7FA] placeholder-[#93A3B5]/50 focus:outline-none focus:ring-2 focus:ring-[#12B886]"
                       />
                       <p className="text-[11px] text-[#93A3B5]/80 mt-1">
-                        Para vinculação formal de ART/RRT ou parecer de auditoria CRC no laudo dMRV.
+                        Dados de registro profissional do solicitante, quando houver (opcional).
                       </p>
                     </div>
                   </div>

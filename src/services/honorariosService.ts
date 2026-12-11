@@ -57,18 +57,18 @@ export const HONORARIOS_FALLBACK: Omit<CdvHonorarioRecord, 'id' | 'created' | 'u
     vigencia_inicio: '2025-01-01',
     ativo: true,
     observacoes:
-      'Aferição física e documental de peças desmontadas, rastreabilidade QR Code e ART acoplada.',
+      'Aferição física e documental de peças desmontadas e rastreabilidade QR Code das peças.',
   },
   {
     tipo_perito: 'CREA',
     tipo_laudo: 'atestado_orbis_verificacao',
-    titulo_laudo: 'Atestado Orbis (com ART/RRT) — Verificação dMRV e Conformidade',
+    titulo_laudo: 'Atestado Orbis — Verificação dMRV e Conformidade',
     valor_base: 1450.0,
     unidade: 'por laudo',
     vigencia_inicio: '2025-01-01',
     ativo: true,
     observacoes:
-      'Verificação pericial de balanço de massa, fatores de emissão oficiais e anotação de responsabilidade técnica.',
+      'Verificação pericial de balanço de massa e fatores de emissão oficiais, com responsabilidade técnica vinculada quando designada.',
   },
   {
     tipo_perito: 'CREA',
@@ -112,7 +112,7 @@ export const HONORARIOS_FALLBACK: Omit<CdvHonorarioRecord, 'id' | 'created' | 'u
     vigencia_inicio: '2025-01-01',
     ativo: true,
     observacoes:
-      'Validação de recuperação de gases halogenados (R-134a/R-1234yf), descarte de óleos perigosos e ART química.',
+      'Validação de recuperação de gases halogenados (R-134a/R-1234yf) e descarte de óleos perigosos.',
   },
   {
     tipo_perito: 'CAU',
@@ -123,7 +123,7 @@ export const HONORARIOS_FALLBACK: Omit<CdvHonorarioRecord, 'id' | 'created' | 'u
     vigencia_inicio: '2025-01-01',
     ativo: true,
     observacoes:
-      'Inspeção arquitetônica de pisos impermeabilizados, bacias de contenção e áreas de segregação com RRT.',
+      'Inspeção arquitetônica de pisos impermeabilizados, bacias de contenção e áreas de segregação.',
   },
 ]
 

@@ -157,7 +157,7 @@ export const ADMIN_NAV_GROUPS: AdminGroupDefinition[] = [
         id: 'peritos',
         label: 'Rede Pericial & Conselhos',
         icon: Award,
-        description: 'Credenciamento, validação de ARTs e habilitações',
+        description: 'Credenciamento, habilitações e validações da rede pericial',
       },
       {
         id: 'sandbox',

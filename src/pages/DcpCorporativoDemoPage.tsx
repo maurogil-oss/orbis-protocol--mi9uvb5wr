@@ -584,7 +584,7 @@ export default function DcpCorporativoDemoPage() {
                 </span>
                 <p className="text-[11px] text-[#93A3B5] mt-0.5">
                   Declaração preliminar de pegada dMRV. Validade probatória final perante SBCE e
-                  bancos condicionada a laudo pericial chancelado com ART/CREA.
+                  bancos condicionada a laudo pericial definitivo com validação independente.
                 </p>
               </div>
             </div>
@@ -952,7 +952,8 @@ export default function DcpCorporativoDemoPage() {
                   de
                   <strong>
                     {' '}
-                    laudo chancelado com ART (CREA) ou RRT/CRC pelo Revisor Pericial credenciado
+                    laudo pericial definitivo emitido pelo Revisor Pericial credenciado, com
+                    responsabilidade técnica vinculada quando designada
                   </strong>
                   .
                 </p>
@@ -1381,7 +1382,7 @@ export default function DcpCorporativoDemoPage() {
                   <p className="text-[10px] text-[#12B886] print:text-emerald-800 font-semibold">
                     Ação corretiva recomendada: Requisitar dos fornecedores terceirizados a inclusão
                     de métricas físicas (ex: horas em máquinas dedicadas, tráfego kWh de datacenter)
-                    para emissão de laudo pericial pleno com chancela de ART.
+                    para elevação do nível de evidência e emissão de laudo pericial pleno.
                   </p>
                 </div>
 

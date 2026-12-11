@@ -192,7 +192,7 @@ export function BlocoConsentimentoPeritoLgpd({
       toast({
         title: 'Consentimento registrado com sucesso!',
         description:
-          'A autorização de divulgação formal foi gravada. Seus dados completos agora constarão nos novos Passaportes e Atestados Orbis vinculados à sua ART/RRT.',
+          'A autorização de divulgação formal foi gravada. Seus dados completos agora constarão nos novos Passaportes e Atestados Orbis vinculados à sua atuação pericial.',
       })
     } catch (err: any) {
       console.error('[BlocoConsentimentoPeritoLgpd] Erro ao salvar consentimento:', err)
@@ -259,7 +259,7 @@ export function BlocoConsentimentoPeritoLgpd({
         conselho_tipo: conselhoTipo,
         registro_profissional: registroProfissional || '182.940/D',
         registro_uf: registroUf,
-        numero_art_rrt: numeroArtRrt || '2026/0014829',
+        numero_art_rrt: numeroArtRrt,
         termo_versao: VERSAO_TERMO_CONSENTIMENTO_LGPD,
         termo_aceito_em: new Date().toISOString(),
         status: 'ativo',
@@ -361,7 +361,8 @@ export function BlocoConsentimentoPeritoLgpd({
                   </div>
                   {consentimentoAtivo.numero_art_rrt && (
                     <div className="text-xs">
-                      <strong>ART/RRT Vinculada:</strong> {consentimentoAtivo.numero_art_rrt}
+                      <strong>Responsabilidade Técnica Vinculada:</strong>{' '}
+                      {consentimentoAtivo.numero_art_rrt}
                     </div>
                   )}
                   <div className="text-[11px] text-emerald-800 dark:text-emerald-400/90 pt-1 border-t border-emerald-200 dark:border-emerald-900/40 flex items-center justify-between">
@@ -436,7 +437,7 @@ export function BlocoConsentimentoPeritoLgpd({
               <div className="text-[11px] text-slate-600 dark:text-[#94A3B8] leading-tight">
                 <strong>Garantia de Minimização:</strong> Sem o seu consentimento formal ativo,
                 documentos públicos jamais expõem seu nome completo ou documento individual,
-                mantendo apenas a comprovação da qualificação técnica habilitada e a ART pericial.
+                mantendo apenas a comprovação da qualificação técnica habilitada.
               </div>
             </div>
           </div>
@@ -489,10 +490,9 @@ export function BlocoConsentimentoPeritoLgpd({
                   <strong>2. DA FINALIDADE ESPECÍFICA (Art. 7º, I c/c Art. 8º da LGPD):</strong> O
                   titular autoriza de forma expressa e inequívoca a veiculação pública de seu Nome
                   Completo, Conselho Profissional (CREA/CFT/CRQ), Número de Registro Profissional,
-                  Unidade da Federação e Número da Anotação de Responsabilidade Técnica (ART) ou
-                  Registro de Responsabilidade Técnica (RRT) nas interfaces públicas dos Passaportes
-                  do Lote e da Peça, no Verificador de Conformidade Orbis e nos Atestados de
-                  Conformidade emitidos.
+                  Unidade da Federação e, quando houver, o vínculo de responsabilidade técnica
+                  designada, nas interfaces públicas dos Passaportes do Lote e da Peça, no
+                  Verificador de Conformidade Orbis e nos Atestados de Conformidade emitidos.
                 </p>
 
                 <p>
@@ -508,8 +508,8 @@ export function BlocoConsentimentoPeritoLgpd({
                   <strong>4. DO PRINCÍPIO DA MINIMIZAÇÃO (Art. 6º, III da LGPD):</strong> Na
                   ausência deste consentimento, ou após sua eventual revogação, o Orbis Protocol
                   adota de maneira imperativa a técnica de mascaramento parcial dos dados (exemplo
-                  padrão: <code>Eng. Responsável • CREA-** ***.*/D • ART ***-UF</code>), preservando
-                  a higidez do sigilo pessoal sem comprometer a rastreabilidade do lote pericial.
+                  padrão: <code>Responsável Técnico • CREA-** ***.*/D • UF</code>), preservando a
+                  higidez do sigilo pessoal sem comprometer a rastreabilidade do lote pericial.
                 </p>
 
                 <p>
@@ -628,7 +628,7 @@ export function BlocoConsentimentoPeritoLgpd({
 
                 <div>
                   <label className="block text-[10px] font-mono uppercase text-slate-600 dark:text-[#94A3B8] mb-1">
-                    Número de ART / RRT Vinculada (Opcional)
+                    Vínculo de Responsabilidade Técnica (Opcional)
                   </label>
                   <input
                     type="text"

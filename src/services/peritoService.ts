@@ -147,15 +147,15 @@ export async function julgarCredenciamentoPerito(params: {
 }
 
 /**
- * Atualiza inline a validade da ART de um perito credenciado
+ * Atualiza inline a data de validade do credenciamento de um perito
  */
 export async function atualizarValidadeArtPerito(
   id: string,
-  validadeArt: string,
+  validadeCredenciamento: string,
 ): Promise<PeritoCredenciamentoRecord> {
   return pb
     .collection('perito_credenciamentos')
-    .update<PeritoCredenciamentoRecord>(id, { validade_art: validadeArt })
+    .update<PeritoCredenciamentoRecord>(id, { validade_art: validadeCredenciamento })
 }
 
 /**

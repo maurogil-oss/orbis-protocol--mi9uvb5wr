@@ -482,7 +482,7 @@ export default function PassaportePublicoPage() {
                                       Dados divulgados com consentimento do responsável técnico
                                     </span>
                                   ) : (
-                                    <span>ART / Laudo Pericial Vinculado (Mascarado LGPD)</span>
+                                    <span>Responsabilidade técnica vinculada (Mascarado LGPD)</span>
                                   )}
                                 </div>
                                 <div className="text-[11px] text-[#93A3B5] mt-1.5 pt-1.5 border-t border-[rgba(244,247,250,0.06)] flex justify-between items-baseline gap-2">

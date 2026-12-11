@@ -105,7 +105,7 @@ export function getInfoCtaPlano(planoId: ServicoCobrancaId): {
     }
   }
   return {
-    titulo: 'Laudo Pericial com ART / RRT',
+    titulo: 'Laudo Pericial',
     valorFormatado: 'Por faixa de porte',
     descricaoCta: 'Corrigir com laudo chancelado — sob consulta por faixa de porte',
     badgeLabel: 'Correção Pericial com Validade Jurídica',

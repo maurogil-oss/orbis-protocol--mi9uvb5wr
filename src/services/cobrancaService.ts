@@ -25,12 +25,12 @@ export const SERVICOS_COBRANCA: Record<ServicoCobrancaId, ServicoPrecoInfo> = {
   },
   laudo_pericial: {
     id: 'laudo_pericial',
-    nome: 'Laudo Pericial com ART',
+    nome: 'Laudo Pericial',
     descricao:
       'Chancela de perito habilitado, auditoria técnica aprofundada e apuração probatória.',
     detalhes: [
       'Tudo do Diagnóstico Orbis',
-      'Chancela de perito habilitado com ART/RRT acoplada',
+      'Chancela de perito habilitado, com responsabilidade técnica vinculada quando designada',
       'Laudo pericial emitido sob a norma NBC TO 3000 do CFC',
       'Dossiê preparatório para créditos do Programa MOVER e Green Capital',
       'Ingestão de XMLs de NF-e e conciliação probatória',
@@ -41,7 +41,7 @@ export const SERVICOS_COBRANCA: Record<ServicoCobrancaId, ServicoPrecoInfo> = {
     nome: 'Bureau ACP',
     descricao: 'Gestão contínua, passaportes do fornecedor e dossiê BRDE/fomento.',
     detalhes: [
-      'Tudo do Laudo Pericial com ART',
+      'Tudo do Laudo Pericial',
       'Gestão contínua e Cockpit do Bureau ACP',
       'Passaporte Digital do Fornecedor com revelação seletiva',
       'Dossiê contínuo de elegibilidade para linhas BRDE e fomento',
