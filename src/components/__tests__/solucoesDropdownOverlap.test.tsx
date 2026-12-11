@@ -50,9 +50,8 @@ describe('Navegação e Dropdown de Soluções no Layout', () => {
     expect(stickyContainer?.className).toContain('z-50')
     expect(stickyContainer?.className).not.toContain('overflow-hidden')
 
-    // Apenas a faixa regulatória interna retém overflow-hidden para a rolagem horizontal
-    const marqueeBar = container.querySelector('.animate-marquee')?.parentElement
-    expect(marqueeBar?.className).toContain('overflow-hidden')
+    // Onda P0: o marquee regulatório foi removido do topo de todas as páginas
+    expect(container.querySelector('.animate-marquee')).toBeNull()
   })
 
   it('abre o dropdown Soluções ao clicar e exibe itens sobrepostos com z-50', () => {

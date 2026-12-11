@@ -183,26 +183,6 @@
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
   }
 
-  /* Marquee animation */
-  @keyframes marquee {
-    0% {
-      transform: translateX(0%);
-    }
-    100% {
-      transform: translateX(-50%);
-    }
-  }
-
-  .animate-marquee {
-    display: flex;
-    width: max-content;
-    contain: paint;
-    animation: marquee 48s linear infinite;
-  }
-  .animate-marquee:hover {
-    animation-play-state: paused;
-  }
-
   /* Globe continuous rotation */
   @keyframes rotate-outer {
     0% {
@@ -274,7 +254,6 @@
   @media (prefers-reduced-motion: reduce) {
     .animate-spin-slow,
     .animate-spin-reverse-slow,
-    .animate-marquee,
     .animate-ping {
       animation: none !important;
     }

@@ -35,57 +35,31 @@ vi.mock('@/lib/pocketbase/client', () => ({
   },
 }))
 
-describe('Faixa regulatória rolante (marquee) no Layout global', () => {
-  it('contém os itens regulatórios fora da home (ex: em /trilhas)', () => {
+// Onda P0 do dono: a faixa/ticker de regulamentações do topo foi REMOVIDA de
+// todas as páginas (home e demais). As referências regulatórias continuam
+// existindo apenas em seções de conteúdo (Trilhas, Soluções, Radar, Verificador).
+describe('Faixa regulatória rolante (marquee) no Layout global — removida na Onda P0', () => {
+  it('não renderiza o marquee regulatório fora da home (ex: em /trilhas)', () => {
     const { container } = render(
       <MemoryRouter initialEntries={['/trilhas']}>
         <Layout />
       </MemoryRouter>,
     )
 
-    const marquee = container.querySelector('.animate-marquee')
-    expect(marquee).not.toBeNull()
-
-    // 4 itens originais
-    expect(
-      screen.getAllByText(
-        /01\/08\/2026: Fase-teste IBS 0,1% \/ CBS 0,9% na NF-e \(Art\. 348 LC 214\/2025\)/i,
-      ).length,
-    ).toBeGreaterThanOrEqual(1)
-    expect(
-      screen.getAllByText(
-        /Lei 15\.042\/2024: Mercado Regulado de Carbono \(SBCE - limiares 10k e 25k tCO₂e; cronograma MRV: Portaria SEMC\/MF 3\.199\/2026\)/i,
-      ).length,
-    ).toBeGreaterThanOrEqual(1)
-    expect(
-      screen.getAllByText(
-        /Programa MOVER Lei 14\.902\/2024: Desmontagem veicular e circularidade estruturadas conforme Lei 14\.902\/2024/i,
-      ).length,
-    ).toBeGreaterThanOrEqual(1)
-    expect(
-      screen.getAllByText(/Reforma Tributária LC 227\/2026 & Decreto 12\.955\/2026: Novo IVA Dual/i)
-        .length,
-    ).toBeGreaterThanOrEqual(1)
-
-    // 2 novos itens solicitados
-    expect(
-      screen.getAllByText('IFRS S1/S2: relato de sustentabilidade e riscos climáticos').length,
-    ).toBeGreaterThanOrEqual(1)
-    expect(
-      screen.getAllByText(
-        'Res. BCB 4.945/2021: Políticas de Responsabilidade Social, Ambiental e Climática (PRSAC)',
-      ).length,
-    ).toBeGreaterThanOrEqual(1)
+    expect(container.querySelector('.animate-marquee')).toBeNull()
+    expect(screen.queryByText(/Mercado Regulado de Carbono/i)).toBeNull()
+    expect(screen.queryByText(/IFRS S1\/S2: relato de sustentabilidade/i)).toBeNull()
   })
 
-  it('remove a faixa marquee da Home para cumprir WCAG 2.2.2 e requisito de lista regulatória fixa', () => {
+  it('não renderiza o marquee regulatório na Home', () => {
     const { container } = render(
       <MemoryRouter initialEntries={['/']}>
         <Layout />
       </MemoryRouter>,
     )
 
-    const marquee = container.querySelector('.animate-marquee')
-    expect(marquee).toBeNull()
+    expect(container.querySelector('.animate-marquee')).toBeNull()
+    expect(screen.queryByText(/Programa MOVER Lei 14\.902\/2024/i)).toBeNull()
+    expect(screen.queryByText(/Res\. BCB 4\.945\/2021/i)).toBeNull()
   })
 })

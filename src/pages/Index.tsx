@@ -8,7 +8,7 @@ import { NumerosVerificaveisSection } from '@/components/NumerosVerificaveisSect
 import { SecaoParceirosInstitucionais } from '@/components/SecaoParceirosInstitucionais'
 import { FormularioOrbisLpf } from '@/components/FormularioOrbisLpf'
 import { SecaoPerfilAbas } from '@/components/SecaoPerfilAbas'
-import { ListaRegulatoriaFixa } from '@/components/ListaRegulatoriaFixa'
+
 import { ArrowRight, CheckCircle2, ChevronRight, Layers } from 'lucide-react'
 import { useSeo } from '@/hooks/useSeo'
 
@@ -107,9 +107,6 @@ export default function Index() {
 
       {/* 2. SEÇÃO DE PERFIL EM ABAS (Empresa, Comprador, Perito, Associado ACP) */}
       <SecaoPerfilAbas id="perfis-orbis" />
-
-      {/* 3. LISTA REGULATÓRIA FIXA (Substitui marquee) */}
-      <ListaRegulatoriaFixa />
 
       {/* DIVISOR ORBITAL ESTILO LINEAR */}
       <OrbisSectionDivider label="PROVA & INTERFACES" />

@@ -287,16 +287,6 @@ export default function Layout() {
       return location.pathname === item.path || location.pathname.startsWith(`${item.path}/`)
     })
 
-  // 6 itens essenciais da faixa regulatória
-  const regulations = [
-    '01/08/2026: Fase-teste IBS 0,1% / CBS 0,9% na NF-e (Art. 348 LC 214/2025)',
-    'Lei 15.042/2024: Mercado Regulado de Carbono (SBCE - limiares 10k e 25k tCO2e; cronograma MRV: Portaria SEMC/MF 3.199/2026)',
-    'Programa MOVER Lei 14.902/2024: Desmontagem veicular e circularidade estruturadas conforme Lei 14.902/2024',
-    'Reforma Tributária LC 227/2026 & Decreto 12.955/2026: Novo IVA Dual',
-    'IFRS S1/S2: relato de sustentabilidade e riscos climáticos',
-    'Res. BCB 4.945/2021: Políticas de Responsabilidade Social, Ambiental e Climática (PRSAC)',
-  ]
-
   const isHomePage = location.pathname === '/'
 
   return (
@@ -311,26 +301,7 @@ export default function Layout() {
 
       {/* Cabeçalho Unificado Sticky com z-index alto (z-50) e sem overflow-hidden no contêiner para não cortar menus flutuantes */}
       <div className="sticky top-0 z-50 w-full max-w-full min-w-0">
-        {/* 1. Regulatory Marquee Top Bar — Contraste refinado claro e escuro. Sai da Home para atender WCAG 2.2.2 e o requisito 3 */}
-        {!isHomePage && (
-          <div className="w-full max-w-full min-w-0 bg-slate-100 dark:bg-[#0A1628] border-b border-slate-200/80 dark:border-slate-800 py-2 text-xs overflow-hidden transition-colors duration-300">
-            <div className="animate-marquee items-center gap-6 whitespace-nowrap text-slate-700 dark:text-slate-300 font-medium tracking-wider max-w-full">
-              {[...regulations, ...regulations].map((reg, idx) => (
-                <span key={idx} className="inline-flex items-center gap-4 shrink-0">
-                  <span className="text-emerald-700 dark:text-emerald-400 font-semibold flex items-center gap-1.5">
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                    {reg}
-                  </span>
-                  <span className="text-slate-400 dark:text-slate-500 font-bold" aria-hidden="true">
-                    •
-                  </span>
-                </span>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* 2. Sticky Header — Fundo surface corporativo branco/slate no claro e #0A1628 no escuro */}
+        {/* Sticky Header — Fundo surface corporativo branco/slate no claro e #0A1628 no escuro */}
         <header
           className={`w-full max-w-full min-w-0 transition-all duration-300 bg-white/95 dark:bg-[#0A1628] backdrop-blur-md relative z-50 ${
             isScrolled
