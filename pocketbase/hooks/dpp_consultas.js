@@ -1,6 +1,11 @@
 // Hook PocketBase para registro de verificação e auditoria de DPP (Consolidado e Individual)
 // Captura o IP real da requisição e mascara conforme LGPD (Art. 5º, XI c/c Art. 13 - retenção minimizada)
 // Exemplo: 189.40.122.95 -> 189.40.xxx.xxx | 2804:14d:5483:8100:... -> 2804:14d:xxxx:xxxx::
+//
+// Endurecimento (auditoria de segurança):
+// - Limites de tamanho e validação de formato em alvo_identificador e hash_calculado
+//   (rejeita strings vazias, excessivamente longas e com caracteres fora do esperado).
+// - Respostas 500 com mensagem GENÉRICA — nunca err.message interno.
 routerAdd('POST', '/backend/v1/cdv/consultas', (e) => {
   const body = e.requestInfo().body || {}
   const headers = e.requestInfo().headers || {}
@@ -12,12 +17,43 @@ routerAdd('POST', '/backend/v1/cdv/consultas', (e) => {
   let loteId = String(body.lote_id || '').trim()
   const canal = ['qr', 'web', 'embed'].includes(body.canal) ? body.canal : 'web'
   const hashConferido = body.hash_conferido !== undefined ? Boolean(body.hash_conferido) : true
-  const hashCalculado = String(body.hash_calculado || '').trim()
+  const hashCalculado = String(body.hash_calculado || '')
+    .trim()
+    .toLowerCase()
+
+  // ---- Validação e limites de tamanho (auditoria) ----
+  const LIMITE_IDENTIFICADOR = 120
+  const LIMITE_HASH = 128 // SHA-256 em hex = 64; folga até 128 para formatos futuros
+  const PADRAO_IDENTIFICADOR = /^[A-Z0-9][A-Z0-9._:\-\/]*$/
+  const PADRAO_HASH = /^[a-f0-9]{32,128}$/
 
   if (!alvoIdentificador) {
     return e.json(400, {
       sucesso: false,
       erro: 'Informe o alvo_identificador (lote ID, baixa DETRAN ou selo DPP).',
+    })
+  }
+  if (
+    alvoIdentificador.length > LIMITE_IDENTIFICADOR ||
+    !PADRAO_IDENTIFICADOR.test(alvoIdentificador)
+  ) {
+    return e.json(400, {
+      sucesso: false,
+      erro: 'alvo_identificador inválido.',
+    })
+  }
+  if (hashCalculado) {
+    if (hashCalculado.length > LIMITE_HASH || !PADRAO_HASH.test(hashCalculado)) {
+      return e.json(400, {
+        sucesso: false,
+        erro: 'hash_calculado inválido.',
+      })
+    }
+  }
+  if (loteId.length > LIMITE_IDENTIFICADOR || !PADRAO_IDENTIFICADOR.test(loteId)) {
+    return e.json(400, {
+      sucesso: false,
+      erro: 'lote_id inválido.',
     })
   }
 
@@ -74,7 +110,6 @@ routerAdd('POST', '/backend/v1/cdv/consultas', (e) => {
       loteId = loteRec.id
     } catch (_) {
       try {
-        const loteRec = $app.findCollectionByNameOrId('cdv_lotes')
         // Se já for o ID
         const testRec = $app.findRecordById('cdv_lotes', alvoIdentificador)
         loteId = testRec.id
@@ -117,9 +152,11 @@ routerAdd('POST', '/backend/v1/cdv/consultas', (e) => {
       created: rec.getString('created'),
     })
   } catch (err) {
+    // Log interno com detalhe; resposta pública GENÉRICA (sem err.message).
+    console.warn('[dpp_consultas] Falha ao registrar consulta:', err && err.message)
     return e.json(500, {
       sucesso: false,
-      erro: err.message || 'Falha ao registrar consulta DPP.',
+      erro: 'Requisição inválida ou indisponível no momento. Tente novamente.',
     })
   }
 })

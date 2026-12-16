@@ -141,12 +141,13 @@ export function BureauACP() {
   }
 
   const handleAbrirNovoPassaporte = () => {
-    const randomToken = 'orbis-pass-' + Math.random().toString(36).substring(2, 10)
     setPassaporteEdicao({
       empresa_nome: '',
       empresa_cnpj: '',
       setor_atuacao: 'Indústria Metalmecânica & Cadeia Automotiva',
-      token_consulta: randomToken,
+      // token_consulta é gerado pelo SERVIDOR no save (hook passaporte_token_servidor.js);
+      // aqui fica vazio como placeholder de "será gerado ao salvar".
+      token_consulta: '',
       peso_produzido_kg_ano: 320000,
       emissoes_totais_tco2e: 688,
       score_esg: 85,
@@ -256,17 +257,12 @@ export function BureauACP() {
 
     setIsSalvando(true)
     try {
-      // Computar hash de integridade
-      const canonical = `${passaporteEdicao.empresa_cnpj}|${passaporteEdicao.token_consulta}|${passaporteEdicao.score_esg}`
-      const hash = Array.from(
-        new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(canonical))),
-      )
-        .map((b) => b.toString(16).padStart(2, '0'))
-        .join('')
-
+      // O hash de integridade canônico (cnpj|token|score) é recalculado NO
+      // SERVIDOR (hook passaporte_token_servidor.js) — o token novo também nasce
+      // lá; o navegador não cria segredo nem hash.
       const dadosParaSalvar = {
         ...passaporteEdicao,
-        hash_integridade: hash,
+        hash_integridade: '',
         usuario: user?.id || 'admin',
       }
 
@@ -1069,16 +1065,15 @@ export function BureauACP() {
                   </div>
                   <div>
                     <label className="block text-[11px] text-slate-600 dark:text-[#94A3B8] mb-1">
-                      Token de Consulta Pública
+                      Token de Consulta Pública (gerado pelo servidor ao salvar)
                     </label>
                     <input
                       type="text"
-                      required
-                      value={passaporteEdicao.token_consulta || ''}
-                      onChange={(e) =>
-                        setPassaporteEdicao({ ...passaporteEdicao, token_consulta: e.target.value })
+                      readOnly
+                      value={
+                        passaporteEdicao.token_consulta || 'será gerado automaticamente ao salvar'
                       }
-                      className="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-[#0A1628] border border-slate-200 dark:border-slate-800 text-amber-700 dark:text-[#D9B36C] font-mono"
+                      className="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-[#0A1628] border border-slate-200 dark:border-slate-800 text-amber-700 dark:text-[#D9B36C] font-mono cursor-not-allowed"
                     />
                   </div>
                 </div>

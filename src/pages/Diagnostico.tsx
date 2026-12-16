@@ -45,6 +45,7 @@ import {
   Scale,
 } from 'lucide-react'
 import { useSeo } from '@/hooks/useSeo'
+import { buscarLeadParaRetomada } from '@/services/leadsConsultaService'
 
 // Masks helper
 function maskCNPJ(value: string) {
@@ -547,29 +548,11 @@ export default function Diagnostico() {
         leadRecord = await resLead.json()
       } else {
         const errJson = await resLead.json().catch(() => ({}))
-        // Fallback com token de autenticação via SDK se usuário acabou de logar
-        try {
-          const existingLead = await pb
-            .collection('leads_diagnostico')
-            .getFirstListItem(`cnpj='${formData.cnpj}'`)
-          leadRecord = await pb.collection('leads_diagnostico').update(existingLead.id, {
-            ...leadPayload,
-            consentimento_data_hora: new Date().toISOString(),
-            termo_versao: 'v1.0 — 2026-02 / Termos v1.0 — 2026-02',
-          })
-        } catch {
-          try {
-            leadRecord = await pb.collection('leads_diagnostico').create({
-              ...leadPayload,
-              consentimento_data_hora: new Date().toISOString(),
-              termo_versao: 'v1.0 — 2026-02 / Termos v1.0 — 2026-02',
-            })
-          } catch {
-            throw new Error(
-              errJson.error || 'Falha ao registrar diagnóstico. Verifique os dados informados.',
-            )
-          }
-        }
+        // Sem fallback client-side: a escrita em leads_diagnostico é exclusiva do
+        // endpoint server-side (regra de API create = null desde 0.0.309).
+        throw new Error(
+          errJson.error || 'Falha ao registrar diagnóstico. Verifique os dados informados.',
+        )
       }
 
       setProtocoloGerado({
@@ -606,9 +589,7 @@ export default function Diagnostico() {
 
     try {
       const cleanInput = cleanCNPJ(retomarCNPJ.trim())
-      const lead = await pb
-        .collection('leads_diagnostico')
-        .getFirstListItem(`cnpj='${retomarCNPJ.trim()}' || cnpj ~ '${cleanInput}'`)
+      const lead = await buscarLeadParaRetomada(retomarCNPJ.trim(), cleanInput)
 
       if (!lead) {
         setRetomarError('Nenhum diagnóstico encontrado para este CNPJ.')

@@ -205,7 +205,14 @@ const App = () => (
             <Route path="/educacao" element={<EducacaoPublicPage />} />
             <Route path="/orbis-educacao" element={<RedirectPreserveQuery to="/educacao" />} />
             <Route path="/escolas/cadastro" element={<CadastroEscolasPage />} />
-            <Route path="/escolas/painel" element={<PainelEducacionalPage />} />
+            <Route
+              path="/escolas/painel"
+              element={
+                <ProtectedRoute>
+                  <PainelEducacionalPage />
+                </ProtectedRoute>
+              }
+            />
             <Route
               path="/educacao/painel"
               element={<RedirectPreserveQuery to="/escolas/painel" />}

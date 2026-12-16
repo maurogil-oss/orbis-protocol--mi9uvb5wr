@@ -39,42 +39,30 @@ export async function gerarHashSha256Texto(texto: string): Promise<string> {
 }
 
 /**
- * Cria ou atualiza participante da trilha Orbis Educação MEI
+ * Cria ou atualiza participante da trilha Orbis Educação MEI.
+ * A ingestão passa pelo hook servidor (/backend/v1/educacao/inscricao-mei),
+ * que valida CPF/CNPJ, e-mail e limites de tamanho — o cliente não grava
+ * diretamente em educacao_participantes (regras públicas removidas na 0128).
  */
 export async function registrarInscricaoMEI(dados: DadosInscricaoMEI) {
-  const docLimpo = dados.cpf_ou_cnpj.replace(/\D/g, '')
-
-  const payload = {
-    tipo_publico: 'mei',
-    nome_participante: dados.nome.trim(),
-    documento_identificador: docLimpo,
-    email: dados.email.trim().toLowerCase(),
-    whatsapp: dados.whatsapp.trim(),
-    municipio: dados.municipio.trim(),
-    uf: dados.uf.trim().toUpperCase(),
-    patrocinador_entidade: dados.patrocinador || 'Prefeitura / SEBRAE / Iniciativa Orbis B2B2C',
-    progresso_licoes_concluidas: 0,
-    total_licoes: 7,
-    percentual_conclusao: 0,
-    status_trilha: 'inscrito',
+  const res = await fetch(`${pb.baseUrl}/backend/v1/educacao/inscricao-mei`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      nome: dados.nome,
+      cpf_ou_cnpj: dados.cpf_ou_cnpj,
+      email: dados.email,
+      whatsapp: dados.whatsapp,
+      municipio: dados.municipio,
+      uf: dados.uf,
+      patrocinador: dados.patrocinador,
+    }),
+  })
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}))
+    throw new Error(err.erro || 'Não foi possível registrar a inscrição agora. Tente novamente.')
   }
-
-  try {
-    const existing = await pb
-      .collection('educacao_participantes')
-      .getFirstListItem(`documento_identificador='${docLimpo}'`)
-    return await pb.collection('educacao_participantes').update(existing.id, payload)
-  } catch {
-    try {
-      return await pb.collection('educacao_participantes').create(payload)
-    } catch (e) {
-      // Retorna objeto fallback funcional local se offline/unauthenticated
-      return {
-        id: `local_mei_${Date.now()}`,
-        ...payload,
-      }
-    }
-  }
+  return res.json()
 }
 
 /**
@@ -134,22 +122,20 @@ export async function emitirAtestadoParticipacaoOrbis(params: {
     console.warn('[Orbis Educacao] Aviso ao persistir em selos:', errSelos)
   }
 
-  // 2. Atualiza ou cria na coleção 'educacao_participantes'
+  // 2. Conclusão de trilha também via hook servidor (mesma proteção da inscrição):
+  // o cliente não grava diretamente em educacao_participantes (0128).
   try {
-    const docLimpo = params.documento.replace(/\D/g, '')
-    const part = await pb
-      .collection('educacao_participantes')
-      .getFirstListItem(`documento_identificador='${docLimpo}'`)
-    await pb.collection('educacao_participantes').update(part.id, {
-      progresso_licoes_concluidas: 7,
-      percentual_conclusao: 100,
-      status_trilha: 'concluido',
-      codigo_atestado: codigoAtestado,
-      hash_sha256: hashSha256,
-      data_conclusao: timestamp,
+    await pb.send('/backend/v1/educacao/conclusao-trilha', {
+      method: 'POST',
+      body: {
+        documento: params.documento,
+        codigo_atestado: codigoAtestado,
+        hash_sha256: hashSha256,
+        data_conclusao: timestamp,
+      },
     })
   } catch (_) {
-    // Continua mesmo se offline
+    // Falha ao persistir a conclusão não bloqueia a emissão do atestado.
   }
 
   return {

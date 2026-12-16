@@ -147,7 +147,8 @@ export async function salvarPassaporteFornecedor(
   const payload = {
     ...dados,
     usuario: pb.authStore.record.id,
-    token_consulta: gerarToken(),
+    // token_consulta é GERADO NO SERVIDOR (hook passaporte_token_servidor.js) —
+    // o navegador não participa da criação do segredo.
     ativo: true,
   }
   return (await pb
@@ -191,7 +192,8 @@ export async function criarCompartilhamento(params: {
     criado_por: pb.authStore.record.id,
     comprador_nome: params.compradorNome,
     comprador_email: params.compradorEmail || '',
-    token: gerarToken(),
+    // token é GERADO NO SERVIDOR (hook passaporte_token_servidor.js) —
+    // o navegador não participa da criação do segredo.
     indicadores_json: sanitizarIndicadores(params.liberados),
     ativo: true,
   }
@@ -245,12 +247,6 @@ export async function consultarPassaporteCompartilhado(
   return (await pb.send(`/backend/v1/passaporte-compartilhado/${encodeURIComponent(token)}`, {
     method: 'GET',
   })) as RespostaPassaporteCompartilhado
-}
-
-function gerarToken(): string {
-  const bytes = new Uint8Array(24)
-  crypto.getRandomValues(bytes)
-  return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('')
 }
 
 export function montarUrlCompartilhamento(token: string): string {

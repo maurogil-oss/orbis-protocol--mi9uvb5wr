@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T19:26:46.433Z",
+  "generatedAt": "2026-12-16T19:38:03.280Z",
   "collections": [
     {
       "name": "users",
@@ -231,7 +231,7 @@
       "apiRules": {
         "list": "@request.auth.id != '' && (usuario = @request.auth.id || @request.auth.role = 'admin' || @request.auth.role = 'perito')",
         "view": "@request.auth.id != '' && (usuario = @request.auth.id || @request.auth.role = 'admin' || @request.auth.role = 'perito')",
-        "create": "",
+        "create": null,
         "update": "@request.auth.id != '' && (usuario = @request.auth.id || @request.auth.role = 'admin' || @request.auth.role = 'perito')",
         "delete": "@request.auth.id != '' && (usuario = @request.auth.id || @request.auth.role = 'admin' || @request.auth.role = 'perito')"
       },
@@ -5659,10 +5659,10 @@
       "name": "educacao_participantes",
       "type": "base",
       "apiRules": {
-        "list": "",
-        "view": "",
-        "create": "",
-        "update": "@request.auth.id != ''",
+        "list": null,
+        "view": null,
+        "create": null,
+        "update": null,
         "delete": "@request.auth.id != '' && (@request.auth.role = 'gestor_master' || @request.auth.role = 'admin')"
       },
       "fields": [
