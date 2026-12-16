@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T20:13:45.543Z",
+  "generatedAt": "2026-12-16T19:26:46.433Z",
   "collections": [
     {
       "name": "users",
@@ -2306,7 +2306,7 @@
       "type": "base",
       "apiRules": {
         "list": "@request.auth.id != '' && (usuario = @request.auth.id || @request.auth.role = 'admin')",
-        "view": "token_consulta != '' || (@request.auth.id != '' && (usuario = @request.auth.id || @request.auth.role = 'admin'))",
+        "view": "@request.auth.id != '' && (usuario = @request.auth.id || @request.auth.role = 'admin')",
         "create": "@request.auth.id != ''",
         "update": "@request.auth.id != '' && (usuario = @request.auth.id || @request.auth.role = 'admin')",
         "delete": "@request.auth.id != '' && (usuario = @request.auth.id || @request.auth.role = 'admin')"
